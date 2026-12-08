@@ -3129,7 +3129,7 @@
     try {
       var data = JSON.stringify({ p: location.pathname, r: document.referrer || "" });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(ENDPOINT, new Blob([data], { type: "application/json" }));
+        navigator.sendBeacon(ENDPOINT, new Blob([data], { type: "text/plain;charset=UTF-8" }));
       } else {
         fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: data, keepalive: true }).catch(function () {});
       }
