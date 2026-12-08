@@ -3106,5 +3106,53 @@
   kick();
 })();
 </script>
+<!-- ════════════════════════════════════════════════════════════════════════
+  srdana.com — visitor-statistics consent banner + beacon (added 2026-12-08).
+  IMPORTANT: this block lives just before </body> in index.html. Artifact
+  re-exports OVERWRITE index.html — re-apply this block after every export.
+  How it works: banner asks consent (Kurdish). Accept → choice saved in
+  localStorage and a beacon goes to the Sir Dana Worker POST /visit, which
+  logs day/time, page, referrer, country/city (from Cloudflare), device.
+  No IPs or names are stored. Dana views it at /app/admin/visits.
+  ════════════════════════════════════════════════════════════════════════ -->
+<div id="sd-consent" dir="rtl" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:rgba(10,10,10,.97);border:1px solid #c9a227;border-radius:14px;padding:14px 16px;color:#e8e3d5;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.6)">
+  <p style="margin:0 0 10px;font-size:14px;line-height:1.9">ئەم سایتە ئاماری سەردان تۆمار دەکات (وڵات و شار، کات، ئامێر) بۆ باشترکردنی خزمەتگوزارییەکە. هیچ زانیارییەکی کەسی تۆمار ناکرێت.</p>
+  <div style="display:flex;gap:10px">
+    <button id="sd-consent-yes" style="flex:1;background:#c9a227;color:#000;border:0;border-radius:10px;padding:10px;font-size:15px;font-weight:700;cursor:pointer">قبوڵ دەکەم</button>
+    <button id="sd-consent-no" style="flex:1;background:transparent;color:#e8e3d5;border:1px solid #555;border-radius:10px;padding:10px;font-size:15px;cursor:pointer">ڕەت دەکەمەوە</button>
+  </div>
+</div>
+<script>
+(function () {
+  var ENDPOINT = "https://sirdana-autoreply.e3tex5209.workers.dev/visit";
+  function send() {
+    try {
+      var data = JSON.stringify({ p: location.pathname, r: document.referrer || "" });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(ENDPOINT, new Blob([data], { type: "application/json" }));
+      } else {
+        fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: data, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  var choice = null;
+  try { choice = localStorage.getItem("sd_consent"); } catch (e) {}
+  if (choice === "1") { send(); return; }
+  if (choice === "0") { return; }
+  var box = document.getElementById("sd-consent");
+  if (!box) return;
+  box.style.display = "block";
+  document.getElementById("sd-consent-yes").addEventListener("click", function () {
+    try { localStorage.setItem("sd_consent", "1"); } catch (e) {}
+    box.style.display = "none";
+    send();
+  });
+  document.getElementById("sd-consent-no").addEventListener("click", function () {
+    try { localStorage.setItem("sd_consent", "0"); } catch (e) {}
+    box.style.display = "none";
+  });
+})();
+</script>
+
 </body>
 </html>
