@@ -64,7 +64,7 @@ nav.main+.hright{margin-inline-start:0}
 .mmenu .mrow{display:flex;gap:10px;margin-top:24px}.mmenu .mrow .btn{flex:1}
 .mmenu .langs{margin-top:22px;width:max-content}
 /* ===== hero (Linear) ===== */
-.hero{position:relative;padding:168px 0 0;text-align:center;overflow:hidden}
+.hero{position:relative;padding:100px 0 0;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(720px 420px at 50% -60px,rgba(94,106,210,.34),transparent 65%),radial-gradient(500px 300px at 82% 8%,rgba(130,143,255,.12),transparent 60%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(760px 480px at 50% 0,#000,transparent 72%);mask-image:radial-gradient(760px 480px at 50% 0,#000,transparent 72%)}
 .hero .wrap{position:relative;z-index:2}
@@ -188,12 +188,15 @@ ul.check.warn li::before{content:"!";background:rgba(255,180,84,.14);border-colo
 .plat-head h3{margin:0;color:var(--ink);font-size:19px;letter-spacing:-.02em}
 .plat-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
 @media(max-width:560px){.plat-opts{grid-template-columns:repeat(2,1fr)}}
-.plat{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit}
-.plat .pdot{width:10px;height:10px;border-radius:50%;flex:none}
-.plat .pdot.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)}
-.plat .pdot.tt{background:linear-gradient(135deg,#25f4ee 50%,#fe2c55 50%)}
-.plat .pdot.sc{background:#fffc00}
-.plat .pdot.fb{background:#1877f2}
+.plat{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font:inherit}
+.picon{width:21px;height:21px;flex:none;display:block}
+.picon.sm{width:17px;height:17px}
+.btn .picon{flex:none}
+.fgrid a:has(.picon),.fbot a:has(.picon){display:inline-flex;align-items:center;gap:7px}
+html{scroll-padding-top:72px}
+.bigcta.case-top{padding:108px 0 96px}
+.bigcta.case-top .formcard{margin-top:44px}
+@media(max-width:560px){.bigcta.case-top{padding:92px 0 72px}}
 .chan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .chan-row .btn,.formcard .btn.copy{padding:14px;font-size:15px;border-radius:11px}
 .formcard .btn.copy{width:100%;margin-top:12px}
@@ -219,7 +222,7 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:900px){nav.main{display:none}.burger{display:flex}.b3,.steps{grid-template-columns:1fr}.b2,.helpgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.mockbody{grid-template-columns:1fr}.side{display:none}.hero{padding-top:128px}section.feat{padding-top:76px}}
+@media(max-width:900px){nav.main{display:none}.burger{display:flex}.b3,.steps{grid-template-columns:1fr}.b2,.helpgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.mockbody{grid-template-columns:1fr}.side{display:none}.hero{padding-top:80px}section.feat{padding-top:76px}}
 @media(max-width:560px){.hright .langs{display:none}.head-cta{display:none}.frow,.chan-row{grid-template-columns:1fr}.mainpane{padding:22px 18px}.formcard{padding:24px 18px}.fgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.mock{transform:none}}
 </style>
@@ -274,12 +277,63 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
   <a class="mlink" href="#case"><span data-k="caseTitle"></span><span>←</span></a>
   <div class="mrow">
     <a class="btn wa" href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn ig" href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn ig" href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener"><svg class="picon sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradMenu" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradMenu)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradMenu)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram</a>
   </div>
   <div class="langs"><button type="button" data-lang="ku">کوردی</button><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">EN</button></div>
 </div>
 
-<div class="hero" id="top">
+<div id="top"></div>
+<div class="bigcta case-top" id="case"><div class="wrap">
+  <h2 data-k="caseTitle"></h2>
+  <p class="sub" data-k="caseSub"></p>
+  <div class="cta-row">
+    <a class="btn" href="#caseForm" data-k="helpCta"></a>
+    <a class="btn ghost" href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn ghost" href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener"><svg class="picon sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradCta" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradCta)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradCta)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram</a>
+  </div>
+  <div class="formcard">
+    <form id="caseForm">
+      <label data-k="fPlatform"></label>
+      <div class="opts plat-opts" id="platOpts" role="radiogroup">
+        <button type="button" class="opt plat on" data-plat="Instagram" aria-pressed="true"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradTab" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram</button>
+        <button type="button" class="opt plat" data-plat="TikTok" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#25f4ee" transform="translate(-.8 .5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fe2c55" transform="translate(.8 -.5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fff"/></svg>TikTok</button>
+        <button type="button" class="opt plat" data-plat="Snapchat" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5" fill="#fffc00"/><path d="M12 4.2c2.5 0 4.1 1.9 4.1 4.4 0 .8.1 1.7.3 2.5.1.6.6 1 1.2 1.2.5.1.6.8.2 1.1-.4.3-1 .5-1.3.9-.2.2-.2.6-.1.9.1.5-.3.8-.8.8-.7 0-1.2-.3-1.9-.3-.7 0-1.2.6-1.7.6s-1-.6-1.7-.6c-.7 0-1.2.3-1.9.3-.5 0-.9-.3-.8-.8.1-.3.1-.7-.1-.9-.3-.4-.9-.6-1.3-.9-.4-.3-.3-1 .2-1.1.6-.2 1.1-.6 1.2-1.2.2-.8.3-1.7.3-2.5 0-2.5 1.6-4.4 4.1-4.4z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>Snapchat</button>
+        <button type="button" class="opt plat" data-plat="Facebook" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.6 21.2v-7.1h2.4l.4-2.9h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.6-.1-1.3-.2-2.1-.2-2.2 0-3.6 1.3-3.6 3.7v2.4H8.3v2.9h2.5v7.1a10 10 0 0 0 2.8 0z" fill="#fff"/></svg>Facebook</button>
+      </div>
+      <div class="plat-head"><h3 id="platTitle"></h3><p id="platSub"></p></div>
+      <div class="frow">
+        <div><label for="cName" data-k="fName"></label><input id="cName" type="text" autocomplete="name" required /></div>
+        <div><label for="cHandle" data-k="qHandle"></label><div class="handle-wrap"><span>@</span><input id="cHandle" type="text" autocomplete="off" required /></div></div>
+      </div>
+      <div class="frow">
+        <div><label for="cSit" data-k="qWhat"></label><select id="cSit"></select></div>
+        <div><label for="cContact" data-k="fContact"></label><input id="cContact" type="text" autocomplete="email" data-kph="contactPh" required /></div>
+      </div>
+      <label for="cMsg" data-k="fMsg"></label>
+      <textarea id="cMsg" rows="4" data-kph="msgPh"></textarea>
+      <label for="cShot" data-k="fShot"></label>
+      <div class="dropzone" id="dropZone" role="button" tabindex="0">
+        <span class="dz-ic">🖼</span><span data-k="shotHint"></span>
+      </div>
+      <div class="shot-prev" id="shotPrev">
+        <img id="shotImg" alt="" />
+        <span class="sp-name" id="shotName"></span>
+        <button type="button" id="shotRemove" data-k="shotRemove"></button>
+      </div>
+      <input id="cShot" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+      <p class="fine" style="margin:18px 0 10px" data-k="chanTitle"></p>
+      <div class="chan-row">
+        <button class="btn wa" type="button" id="waBtn" data-k="waBtn"></button>
+        <button class="btn ig" type="button" id="igBtn" data-k="igBtn"></button>
+      </div>
+      <button class="btn copy" type="button" id="copyBtn" data-k="copyBtn"></button>
+      <p class="chan-note" id="chanNote"></p>
+      <p class="fine" data-k="caseFine"></p>
+    </form>
+  </div>
+</div></div>
+
+<div class="hero">
   <div class="wrap">
     <span class="eyebrow" data-k="eyebrow"></span>
     <h1 data-k="heroTitle"></h1>
@@ -406,56 +460,6 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
   <div id="faqList"></div>
 </div></section>
 
-<div class="bigcta" id="case"><div class="wrap">
-  <h2 data-k="caseTitle"></h2>
-  <p class="sub" data-k="caseSub"></p>
-  <div class="cta-row">
-    <a class="btn" href="#caseForm" data-k="helpCta"></a>
-    <a class="btn ghost" href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn ghost" href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener">Instagram</a>
-  </div>
-  <div class="formcard">
-    <form id="caseForm">
-      <label data-k="fPlatform"></label>
-      <div class="opts plat-opts" id="platOpts" role="radiogroup">
-        <button type="button" class="opt plat on" data-plat="Instagram" aria-pressed="true"><span class="pdot ig"></span>Instagram</button>
-        <button type="button" class="opt plat" data-plat="TikTok" aria-pressed="false"><span class="pdot tt"></span>TikTok</button>
-        <button type="button" class="opt plat" data-plat="Snapchat" aria-pressed="false"><span class="pdot sc"></span>Snapchat</button>
-        <button type="button" class="opt plat" data-plat="Facebook" aria-pressed="false"><span class="pdot fb"></span>Facebook</button>
-      </div>
-      <div class="plat-head"><h3 id="platTitle"></h3><p id="platSub"></p></div>
-      <div class="frow">
-        <div><label for="cName" data-k="fName"></label><input id="cName" type="text" autocomplete="name" required /></div>
-        <div><label for="cHandle" data-k="qHandle"></label><div class="handle-wrap"><span>@</span><input id="cHandle" type="text" autocomplete="off" required /></div></div>
-      </div>
-      <div class="frow">
-        <div><label for="cSit" data-k="qWhat"></label><select id="cSit"></select></div>
-        <div><label for="cContact" data-k="fContact"></label><input id="cContact" type="text" autocomplete="email" data-kph="contactPh" required /></div>
-      </div>
-      <label for="cMsg" data-k="fMsg"></label>
-      <textarea id="cMsg" rows="4" data-kph="msgPh"></textarea>
-      <label for="cShot" data-k="fShot"></label>
-      <div class="dropzone" id="dropZone" role="button" tabindex="0">
-        <span class="dz-ic">🖼</span><span data-k="shotHint"></span>
-      </div>
-      <div class="shot-prev" id="shotPrev">
-        <img id="shotImg" alt="" />
-        <span class="sp-name" id="shotName"></span>
-        <button type="button" id="shotRemove" data-k="shotRemove"></button>
-      </div>
-      <input id="cShot" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-      <p class="fine" style="margin:18px 0 10px" data-k="chanTitle"></p>
-      <div class="chan-row">
-        <button class="btn wa" type="button" id="waBtn" data-k="waBtn"></button>
-        <button class="btn ig" type="button" id="igBtn" data-k="igBtn"></button>
-      </div>
-      <button class="btn copy" type="button" id="copyBtn" data-k="copyBtn"></button>
-      <p class="chan-note" id="chanNote"></p>
-      <p class="fine" data-k="caseFine"></p>
-    </form>
-  </div>
-</div></div>
-
 <footer><div class="wrap">
   <div class="fgrid">
     <div class="fbrand">
@@ -481,13 +485,13 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
       <a href="#help" data-k="helpTitle"></a>
       <a href="#faq" data-k="faqTitle"></a>
       <a href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener">Instagram · @sir.d4na</a>
+      <a href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener"><svg class="picon sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradFoot" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradFoot)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradFoot)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram · @sir.d4na</a>
       <a href="mailto:d@srdana.com">d@srdana.com</a>
     </div>
   </div>
   <div class="fbot">
     <span>© 2016–2026 Sir Dana</span>
-    <span><a href="/privacy" data-k="privacy"></a> · <a href="mailto:d@srdana.com">d@srdana.com</a> · <a href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a></span>
+    <span><a href="/privacy" data-k="privacy"></a> · <a href="mailto:d@srdana.com">d@srdana.com</a> · <a href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener"><svg class="picon sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradBot" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradBot)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradBot)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram</a> · <a href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a></span>
   </div>
 </div></footer>
 <script>
@@ -1110,7 +1114,7 @@ render();
     // reveal for blocks the base reveal script misses
     if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.05});
-      document.querySelectorAll(".mockwrap,.trust,.bigcta,footer").forEach(function(e){e.classList.add("rv");io.observe(e)});
+      document.querySelectorAll(".mockwrap,.trust,footer").forEach(function(e){e.classList.add("rv");io.observe(e)});
     }
   }
 })();
