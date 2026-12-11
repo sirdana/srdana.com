@@ -95,6 +95,34 @@
   details[open] summary::after{content:"–"}
   details p{color:var(--muted);font-size:14px;margin:10px 0 0}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .sec-num{display:inline-block;color:var(--blue);font-weight:800;font-size:13px;letter-spacing:.14em;margin-bottom:6px}
+  .mainnav{display:flex;gap:18px;margin-inline-start:26px}
+  .mainnav a{color:var(--ink);font-size:14px;font-weight:600}
+  .mainnav a:hover{color:var(--blue)}
+  .head-cta{margin-inline-start:auto}
+  .langs{margin-inline-start:14px}
+  @media(max-width:820px){.mainnav{display:none}}
+  @media(max-width:480px){.head-cta{display:none}}
+  .btn.small{padding:9px 18px;font-size:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}}
+  .gcard{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radius);padding:20px}
+  .gcard h3{font-size:17px;margin-bottom:6px}
+  .gcard p{margin:0;color:var(--muted);font-size:14px}
+  .gcard .tag{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ul.check li{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radius);padding:14px 16px 14px 16px;font-size:14px;display:flex;gap:10px}
+  ul.check li::before{content:"✓";color:var(--blue);font-weight:800;flex:0 0 auto}
+  ul.check.warn li::before{content:"!";color:#c0392b}
+  .warn-card{background:#fdf3f2;border:1px solid #f0d4d0;border-radius:var(--radius);padding:20px}
+  .warn-card ul.check li{background:transparent;border:0;padding:6px 0}
+  .chan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:560px){.chan-row{grid-template-columns:1fr}}
+  .btn.wa{background:#25d366;color:#fff;text-align:center}
+  .btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;text-align:center}
+  .btn.copy{background:var(--paper);color:var(--ink);border:1px solid var(--sand);text-align:center;width:100%;margin-top:12px}
+  .chan-note{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
   footer{margin-top:64px;border-top:1px solid var(--sand);padding-top:24px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 </style>
 </head>
@@ -106,6 +134,12 @@
       <span class="mark">🛡</span>
       <span>Sir Dana<small data-k="tagline"></small></span>
     </a>
+    <nav class="mainnav">
+      <a href="#checker" data-k="navChecker"></a>
+      <a href="#guide" data-k="navGuide"></a>
+      <a href="#faq" data-k="navFaq"></a>
+    </nav>
+    <a class="btn small head-cta" href="#case" data-k="navContact"></a>
     <nav class="langs" aria-label="Language">
       <button type="button" data-lang="ku">کوردی</button>
       <button type="button" data-lang="ar">العربية</button>
@@ -125,6 +159,7 @@
     </div>
   </div>
   <section id="checker">
+    <span class="sec-num">01</span>
     <h2 data-k="checkerTitle"></h2>
     <p class="sub" data-k="checkerSub"></p>
     <div class="card">
@@ -152,6 +187,7 @@
     </div>
   </section>
   <section id="situations">
+    <span class="sec-num">02</span>
     <h2 data-k="tblTitle"></h2>
     <p class="sub" data-k="tblSub"></p>
     <div class="tbl"><table>
@@ -160,13 +196,71 @@
     </table></div>
   </section>
 
+  <section id="diagnose">
+    <span class="sec-num">03</span>
+    <h2 data-k="diagTitle"></h2>
+    <p class="sub" data-k="diagSub"></p>
+    <div class="grid3" id="diagCards"></div>
+  </section>
+
+  <section id="first5">
+    <span class="sec-num">04</span>
+    <h2 data-k="first5Title"></h2>
+    <p class="sub" data-k="first5Sub"></p>
+    <ul class="check" id="first5List"></ul>
+  </section>
+
   <section id="guide">
+    <span class="sec-num">05</span>
     <h2 data-k="guideTitle"></h2>
     <p class="sub" data-k="guideSub"></p>
     <div class="steps" id="guideSteps"></div>
   </section>
 
+  <section id="hard">
+    <span class="sec-num">06</span>
+    <h2 data-k="hardTitle"></h2>
+    <p class="sub" data-k="hardSub"></p>
+    <div class="grid2" id="hardCards"></div>
+  </section>
+
+  <section id="disabled">
+    <span class="sec-num">07</span>
+    <h2 data-k="disTitle"></h2>
+    <p class="sub" data-k="disSub"></p>
+    <div class="grid2" id="disCards"></div>
+  </section>
+
+  <section id="facebook">
+    <span class="sec-num">08</span>
+    <h2 data-k="fbTitle"></h2>
+    <p class="sub" data-k="fbSub"></p>
+    <div class="gcard"><p data-k="fbBody"></p></div>
+  </section>
+
+  <section id="scams">
+    <span class="sec-num">09</span>
+    <h2 data-k="scamTitle"></h2>
+    <p class="sub" data-k="scamSub"></p>
+    <div class="warn-card"><ul class="check warn" id="scamList"></ul></div>
+  </section>
+
+  <section id="lockdown">
+    <span class="sec-num">10</span>
+    <h2 data-k="lockTitle"></h2>
+    <p class="sub" data-k="lockSub"></p>
+    <ul class="check" id="lockList"></ul>
+  </section>
+
+  <section id="prevent">
+    <span class="sec-num">11</span>
+    <h2 data-k="prevTitle"></h2>
+    <p class="sub" data-k="prevSub"></p>
+    <div class="grid2" id="prevCards"></div>
+  </section>
+
   <section id="help">
+    <span class="sec-num">12</span>
     <h2 data-k="helpTitle"></h2>
     <p class="sub" data-k="helpSub"></p>
     <div class="card">
@@ -179,12 +273,14 @@
   </section>
 
   <section id="faq">
+    <span class="sec-num">13</span>
     <h2 data-k="faqTitle"></h2>
     <p class="sub" data-k="faqSub"></p>
     <div id="faqList"></div>
   </section>
 
   <section id="case">
+    <span class="sec-num">14</span>
     <h2 data-k="caseTitle"></h2>
     <p class="sub" data-k="caseSub"></p>
     <div class="card">
@@ -213,8 +309,13 @@
           <label for="cMsg" data-k="fMsg"></label>
           <textarea id="cMsg" rows="4" data-kph="msgPh"></textarea>
         </div>
-        <button class="btn" type="submit" data-k="sendBtn"></button>
-        <a class="btn ghost" href="https://www.instagram.com/sir.d4na" target="_blank" rel="noopener" data-k="dmCta"></a>
+        <p class="fine" style="margin:0 0 10px" data-k="chanTitle"></p>
+        <div class="chan-row">
+          <button class="btn wa" type="button" id="waBtn" data-k="waBtn"></button>
+          <button class="btn ig" type="button" id="igBtn" data-k="igBtn"></button>
+        </div>
+        <button class="btn copy" type="button" id="copyBtn" data-k="copyBtn"></button>
+        <p class="chan-note" id="chanNote" data-k="chanNote"></p>
         <p class="fine" data-k="caseFine"></p>
       </form>
     </div>
@@ -222,7 +323,7 @@
 
   <footer>
     <span>© Sir Dana — Account Security · @sir.d4na</span>
-    <span><a href="/privacy" data-k="privacy"></a> · <a href="mailto:d@srdana.com">d@srdana.com</a></span>
+    <span><a href="/privacy" data-k="privacy"></a> · <a href="mailto:d@srdana.com">d@srdana.com</a> · <a href="https://ig.me/m/sir.d4na" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/9647834377373" target="_blank" rel="noopener">WhatsApp</a></span>
   </footer>
 </div>
 <script>
@@ -402,6 +503,170 @@ en:{dir:"ltr",lang:"en",
    asks:"A video selfie, or the sign-up email/phone and device type."}
  ]}
 };
+/* ---- Guide sections (added 2026-12-11): original text, all 3 languages ---- */
+Object.assign(T.ku,{
+ navChecker:"پشکنەر", navGuide:"ڕێنمایی", navFaq:"پرسیارەکان", navContact:"پەیوەندی",
+ diagTitle:"یەکەم بزانە چی ڕوویداوە", diagSub:"خەڵک کاتێکی زۆر بەفیڕۆ دەدەن چونکە چارەسەری هەڵە تاقی دەکەنەوە. سەرەتا حاڵەتەکەت دیاری بکە.",
+ diagCards:[
+  ["هاککراوە","کەسێکی تر دەستی بەسەر هەژمارەکەتدا گرتووە: ناتوانیت بچیتە ژوورەوە، پاسۆرد یان ئیمەیڵەکەت گۆڕدراوە، یان پۆست و نامە دەبینیت کە خۆت نەتکردوون."],
+  ["داخراوە یان ڕاگیراوە","هەژمارەکە دیار نییە و لەوانەیە نامەیەک ببینیت کە دەڵێت بەهۆی پێشێلکردنی یاساکان داخراوە. ئەمە پێداچوونەوەی دەوێت، نەک گۆڕینی پاسۆرد."],
+  ["کوژێنراوەتەوە","هەژمارەکە بە کاتی کوژێنراوەتەوە — زۆربەی جار خۆت وات کردووە یان ڕاگرتنێکی کاتییە. ئەمە سووکترین حاڵەتە."]],
+ first5Title:"لە یەکەم پێنج خولەکدا ئەمانە بکە", first5Sub:"خێرایی لە سەرەتادا گرنگە، چونکە هەندێک هەل تەنها بۆ ماوەیەکی کورت کراوەن.",
+ first5:[
+  "ئیمەیڵەکەت بپشکنە: نامەیەک لە security@mail.instagram.com بگەڕێ. ئەگەر دەڵێت ئیمەیڵەکەت گۆڕدراوە، لینکی «هەژمارەکەم بپارێزە»ی تێدایە کە گۆڕانکارییەکە دەگەڕێنێتەوە — دەستبەجێ بیگرە.",
+  "هەوڵی چوونە ژوورەوەی ئاسایی بدە: لەوانەیە تەنها شتێکی بچووک گۆڕدرابێت، یان لە ئامێرێکی تردا هێشتا لە ژوورەوە بیت.",
+  "یەکەم ئیمەیڵەکەت بپارێزە: ئەگەر هاکەرەکە دەستی بە ئیمەیڵەکەشتدا گرتبێت، دوای گەڕاندنەوەش دەتوانێت دووبارە هەژمارەکەت ببات. پاسۆردی ئیمەیڵەکە بگۆڕە پێش هەر شتێکی تر.",
+  "پارە بە هاکەرەکە مەدە و دانوستانی لەگەڵ مەکە: هیچ گەرەنتییەک نییە هەژمارەکەت بگەڕێنێتەوە — تەنها پارەکەشت لەدەست دەدەیت."],
+ hardTitle:"حاڵەتە سەختەکان", hardSub:"ئەمانەش دەگەڕێنەوە، بەڵام بە ڕێگای دروست و بە ئارامی.",
+ hardCards:[
+  ["هاکەرەکە ئیمەیڵ و ژمارەکەی گۆڕی","سەختترین حاڵەتە، بەڵام هێشتا دەگەڕێتەوە. فۆرمی «هەژمارەکەم هاککراوە» کەیسەکەت دەباتە پێداچوونەوەی ئاسایش و کلیلیەکە پشتڕاستکردنەوەی ناسنامەیە — ڤیدیۆ سێڵفی یان ناسنامەی فەرمی. یەک داواکاری پاک بنێرە و چاوەڕێی وەڵام بکە؛ ناردنی دووبارە لە مۆبایل و براوسەری جیاوازەوە وەک ڕەفتاری گومانلێکراو دەخوێندرێتەوە و کارەکە خاو دەکاتەوە."],
+  ["هاکەرەکە 2FA ـی دانا","دەگەیتە شاشەیەکی پشتڕاستکردنەوە کە ناتوانیت تێی بپەڕیت. لەو شاشەیەدا «پێویستم بە یارمەتی زیاترە» بگەڕێ — ئەوە دەتباتە پشتڕاستکردنەوەی ناسنامە و ڕێگای دەربازبوونە لە 2FA ـی هاکەرەکە. ئەگەر خۆت پێشتر 2FA ـت دانابوو و کۆدی یەدەگت هەڵگرتبوو، ئەوانە بەکاربهێنە؛ ئەگەر نا، ڕاستەوخۆ بچۆ ڕێگای ناسنامە."]],
+ disTitle:"هەژماری داخراو یان ڕاگیراو", disSub:"زۆرجار هاکەرەکە ناوەڕۆکی فێڵ بڵاو دەکاتەوە و ئینستاگرام هەژمارەکە دادەخات — ئەوکات دوو کێشەت هەیە: گەڕاندنەوەی دەستگەیشتن و پێداچوونەوەی داخستنەکە. هەردووکیان چارەسەر بکە، چونکە یەکێکیان ئەوی تر چارەسەر ناکات.",
+ disCards:[
+  ["ڕێگای خۆڕایی: پێداچوونەوە لە ئەپەکەدا","کاتێک هەوڵی کردنەوەی هەژمارە داخراوەکە دەدەیت، ئینستاگرام زۆربەی جار نیشانت دەدات ئایا دەتوانیت داوای پێداچوونەوە بکەیت. داواکارییەکە بە ئارامی و بە ڕاستی بنووسە: ناوی هەژمارەکە، چی ڕوویدا، و ئامادەییت بۆ پشتڕاستکردنەوەی ناسنامە. تووڕەیی و ناردنی دووبارە یارمەتی نادەن — چەند ڕۆژێک لە نێوان هەوڵەکاندا چاوەڕێ بکە."],
+  ["ڕێگای پارەدار: Meta Verified","بەشداریکردن لە Meta Verified کەناڵێکی پشتگیری ڕاستەوخۆت پێ دەدات — گەیشتن بە مرۆڤێکی ڕاستەقینە سەختترین بەشی کەیسی هەژماری داخراوە. ئەگەر هەژمارە سەرەکییەکەت داخراوە، دەتوانیت لە هەژمارێکی تری خۆت بەشدار بیت و لەوێوە پەیوەندی بە پشتگیرییەوە بکەیت دەربارەی کەیسەکەت. ئەمە گفتوگۆیەکی خێراترت پێ دەدات، بەڵام گەڕاندنەوە گەرەنتی ناکات."]],
+ fbTitle:"گەڕاندنەوە لە ڕێگای Facebook و Accounts Center", fbSub:"ئەگەر هەژمارەکانت پێکەوە بەستراون، لەوانەیە ڕێگایەکی ترت هەبێت.",
+ fbBody:"ئەگەر ئینستاگرامەکەت لە ڕێگای Accounts Center ـەوە بە Facebook ـەوە بەستراوە و هێشتا دەستت بە Facebook ـەکە دەگات، لە شاشەی چوونە ژوورەوەدا «بە Facebook بچۆ ژوورەوە» تاقی بکەرەوە — هەندێک جار پاسۆردی هاکەرەکە تێدەپەڕێنێت. ئەگەر هەردوو هەژمارەکە هاککراون، یەکەم Facebook ـەکە بپارێزە و بیگەڕێنەوە، ئینجا لەوێوە ئینستاگرامەکە بگەڕێنەوە.",
+ scamTitle:"ئاگاداری فێڵەکانی گەڕاندنەوە بە", scamSub:"ئەوانەی بەدوای یارمەتیدا دەگەڕێن، ئامانجی سەرەکی فێڵبازەکانن.",
+ scams:[
+  "ئینستاگرام هەرگیز لە ڕێگای نامەی تایبەتەوە (DM) دەربارەی ئاسایشی هەژمار پەیوەندیت پێوە ناکات. هەر کەسێک DM ـت بۆ بنێرێت و بڵێت هەژمارەکەت دەگەڕێنێتەوە، فێڵبازە.",
+  "ژمارە تەلەفۆنی ساختەی «پشتگیری ئینستاگرام» لە ڕیکلامەکاندا دەردەکەون. ئینستاگرام پشتگیری تەلەفۆنی نییە — هیچ ژمارەیەک مەگرە.",
+  "هەر کەسێک بەڵێنی گەڕاندنەوەی گەرەنتیکراو لە ماوەی کاتژمێرێکدا بدات لە بەرامبەر پارەدا، درۆ دەکات. کەس ناتوانێت لە پێش ڕیزی پێداچوونەوەی Meta ـەوە بچێت."],
+ lockTitle:"گەڕایتەوە؟ هەژمارەکە قفڵ بکە", lockSub:"گەڕانەوە تەنها نیوەی کارەکەیە — بە باشی بیپارێزە بۆ ئەوەی هەمان ڕۆژ دووبارە ڕوونەداتەوە.",
+ lockList:[
+  "پاسۆردێکی نوێ و بەهێز دابنێ کە لە هیچ شوێنێکی تر بەکاری ناهێنیت.",
+  "لە هەموو دانیشتن و ئامێرە نامۆکان دەربچۆ لە ڕێکخستنەکانی ئاسایشدا.",
+  "پشتڕاستکردنەوەی دوو هەنگاو (2FA) چالاک بکە، بە ئەپی پشتڕاستکردنەوە نەک SMS ئەگەر دەکرێت.",
+  "ئەپ و سایتە دەرەکییەکانی دەستیان بە هەژمارەکەت دەگات بپشکنە و هەرچی نایناسیت لاییبەرە.",
+  "دڵنیا بەرەوە ئیمەیڵ و ژمارەی گەڕاندنەوەکە هی خۆتن و ڕاستن."],
+ prevTitle:"چۆن دووبارە هاک نەکرێیت", prevSub:"زۆربەی هاککردنەکان لە چەند سەرچاوەیەکی پێشبینیکراوەوە دێن.",
+ prevCards:[
+  ["فێڵی ئیمەیڵ (Phishing)","گەورەترین هۆکارە: ئیمەیڵی ساختە دەربارەی پێشێلکردنی مافی لەبەرگرتنەوە لە پۆستەکەت، یان پێشکەشکردنی نیشانەی پشتڕاستکردنەوە — هەردووکیان بۆ دزینی چوونە ژوورەوەکەتن. ئینستاگرام بە ئیمەیڵ پاسۆردت داوا ناکات."],
+  ["دووبارە بەکارهێنانی پاسۆرد","ئەگەر هەمان پاسۆرد لە ئینستاگرام و سایتێکی تر بەکاربهێنیت کە دواتر دەشکێنرێت، هاکەرەکان ئەو زانیارییانە لەسەر هەموو شوێنێک تاقی دەکەنەوە. بۆ ئینستاگرام پاسۆردێکی تایبەت بەکاربهێنە."]],
+ chanTitle:"فۆرمەکە پڕ بکەرەوە، ئینجا هەڵبژێرە لە کوێوە بینێریت:",
+ waBtn:"بینێرە بە واتسئاپ", igBtn:"بینێرە بە ئینستاگرام", copyBtn:"نامەکە کۆپی بکە",
+ chanNote:"واتسئاپ بە نامە ئامادەکراوەکەوە دەکرێتەوە. ئینستاگرام نامە ئامادەکراو قبوڵ ناکات — سەرەتا «نامەکە کۆپی بکە» بگرە، ئینجا لە DM ـەکەدا پەیستی بکە.",
+ copied:"کۆپی کرا ✓ ئێستا لە نامەکەدا پەیستی بکە",
+ msgIntro:"سڵاو، داوای هەڵسەنگاندنی کەیس دەکەم لە srdana.com",
+ faq:[
+  ["ئایا هەژماری هاککراو دەگەڕێتەوە؟","زۆربەی جار بەڵێ، ئەگەر بە ڕێگا فەرمییەکەدا بچیت و ناسنامەکەت پشتڕاست بکەیتەوە. بەڵام Meta هیچ کاتێک دیاری ناکات و هیچ کەسێک ناتوانێت گەرەنتی بدات."],
+  ["هاکەرەکە ئیمەیڵەکەمی گۆڕی، دەگەڕێتەوە؟","بەڵێ، لە زۆر حاڵەتدا. یەکەم ئیمەیڵە کۆنەکەت بپشکنە بۆ لینکی گەڕاندنەوەی گۆڕانکارییەکە. ئەگەر ئەو هەلە تێپەڕیبوو، فۆرمی «هەژمارەکەم هاککراوە» هێشتا دەتباتە پێداچوونەوەی ئاسایش و پشتڕاستکردنەوەی ناسنامە."],
+  ["گەڕاندنەوە چەند دەخایەنێت؟","جیاوازە. حاڵەتی سادە کە هێشتا دەستت بە ئیمەیڵ یان ژمارەکە دەگات، لە خولەکێکەوە تا چەند ڕۆژێک چارەسەر دەبێت. حاڵەتی سەخت کە پشتڕاستکردنەوەی ناسنامەی دەوێت، لە ڕۆژێکەوە تا چەند هەفتەیەک دەخایەنێت."],
+  ["دەستم بە ئیمەیڵ و ژمارەکەم ناگات، چی بکەم؟","لە instagram.com/hacked دەست پێ بکە و داوای پشتگیری بکە لە مۆبایلەکەتەوە. ئەگەر وێنەی خۆت لە هەژمارەکەدایە ڤیدیۆ سێڵفی خێراترین ڕێگایە؛ ئەگەر نا، لەوانەیە ناسنامەی فەرمی داوا بکرێت."],
+  ["ئایا Meta Verified یارمەتی هەژماری داخراو دەدات؟","دەتوانێت یارمەتیت بدات خێراتر بگەیتە پشتگیری، چونکە کەناڵێکی ڕاستەوخۆی هەیە. دەتوانیت لە هەژمارێکی تر بەشدار بیت بۆ پەیوەندیکردن دەربارەی هەژمارە داخراوەکەت. گەڕاندنەوە گەرەنتی ناکات، بەڵام ڕێگایەکی فەرمییە."],
+  ["پارە بە خزمەتگوزاری گەڕاندنەوە بدەم؟","پارەدان بە Meta خۆی لە ڕێگای Meta Verified ـەوە ئاساییە. پارەدان بە کەسێکی نامۆ کە بەڵێنی گەڕاندنەوە دەدات، زۆربەی جار فێڵە. ئێمە پارە تەنها دوای گەڕاندنەوەی سەرکەوتوو وەردەگرین."],
+  ["هەژمارەکەم سڕاوەتەوە نەک داخراوە؟","ئەگەر ئینستاگرام دایخستووە، لە ڕێگای فەرمییەوە داوای پێداچوونەوە بکە. ئەگەر بە تەواوی سڕاوەتەوە و ماوەی سڕینەوەکە تێپەڕیوە، لەوانەیە گەڕاندنەوە نەکرێت — بەڵام هێشتا شایەنی تاقیکردنەوەی ڕێگا فەرمییەکەیە پێش وازهێنان."],
+  ["پاسۆردەکەم بدەم بە ئێوە؟","نەخێر، هەرگیز. ئێمە پاسۆرد داوا ناکەین و پێویستمان پێی نییە. هەر کەسێک پاسۆردت داوا بکات، لێی دوور بکەوەرەوە."]]
+});
+Object.assign(T.ar,{
+ navChecker:"الفاحص", navGuide:"الدليل", navFaq:"الأسئلة", navContact:"تواصل",
+ diagTitle:"أولاً اعرف ما حدث", diagSub:"يضيّع الناس ساعات على الحل الخاطئ لأنهم يظنون أن المشكلة اختراق وهي شيء آخر. حدّد حالتك أولاً.",
+ diagCards:[
+  ["مخترق","شخص آخر يسيطر على حسابك: لا تستطيع الدخول، غُيّرت كلمة المرور أو البريد، أو ترى منشورات ورسائل لم تفعلها."],
+  ["معطّل أو موقوف","الحساب اختفى وقد ترى رسالة تقول إنه عُطّل لمخالفة القواعد. هذا يحتاج مراجعة، لا إعادة تعيين كلمة مرور."],
+  ["مُعطَّل مؤقتاً","الحساب متوقف مؤقتاً — غالباً فعلت ذلك بنفسك أو هو إيقاف مؤقت. هذه أخف الحالات."]],
+ first5Title:"افعل هذه الأشياء في أول خمس دقائق", first5Sub:"السرعة مهمة في البداية، لأن بعض الخيارات لها نافذة قصيرة.",
+ first5:[
+  "افحص بريدك: ابحث عن رسالة من security@mail.instagram.com. إذا قالت إن بريدك غُيّر، ففيها رابط «تأمين حسابي» الذي يعكس التغيير — اضغطه فوراً.",
+  "جرّب تسجيل الدخول عادياً: ربما غُيّر شيء صغير فقط، أو ما زالت جلستك مفتوحة على جهاز آخر.",
+  "أمّن بريدك أولاً: إذا سيطر المخترق على بريدك أيضاً، يستطيع إعادة سرقة حسابك بعد استرجاعه. غيّر كلمة مرور البريد قبل أي شيء آخر.",
+  "لا تدفع للمخترق ولا تتفاوض معه: لا ضمان أنه سيعيد الحساب — ستخسر مالك أيضاً."],
+ hardTitle:"الحالات الصعبة", hardSub:"هذه أيضاً تعود، لكن بالطريق الصحيح وبهدوء.",
+ hardCards:[
+  ["غيّر المخترق البريد والرقم","أصعب حالة، لكنها ما زالت قابلة للاسترجاع. نموذج «حسابي مخترق» يحوّل قضيتك إلى مراجعة أمنية والمفتاح هو تأكيد الهوية — فيديو سيلفي أو هوية رسمية. أرسل طلباً واحداً نظيفاً وانتظر الرد؛ الإرسال المتكرر من هواتف ومتصفحات مختلفة يُقرأ كسلوك مشبوه ويبطئ كل شيء."],
+  ["فعّل المخترق التحقق بخطوتين","ستصل إلى شاشة تأكيد لا تستطيع تجاوزها. ابحث في تلك الشاشة عن «أحتاج مساعدة إضافية» — هذا يحوّلك إلى تأكيد الهوية وهو الطريق حول تحقق المخترق. إذا كنت قد فعّلت التحقق بنفسك سابقاً وحفظت رموز النسخ الاحتياطي فاستخدمها؛ وإلا اذهب مباشرة إلى طريق الهوية."]],
+ disTitle:"الحساب المعطّل أو الموقوف", disSub:"غالباً ينشر المخترق محتوى احتيالياً فتعطّل إنستغرام الحساب — عندها لديك مشكلتان: استرجاع الوصول ومراجعة التعطيل. عالج الاثنتين، فإحداهما لا تحل الأخرى.",
+ disCards:[
+  ["الطريق المجاني: المراجعة داخل التطبيق","عندما تحاول فتح حساب معطّل، تُظهر إنستغرام غالباً إن كان بإمكانك طلب مراجعة. اكتب الطلب بهدوء وصدق: اسم الحساب، ما حدث، واستعدادك لتأكيد هويتك. الغضب والإرسال المتكرر لا يساعدان — انتظر أياماً بين المحاولات."],
+  ["الطريق المدفوع: Meta Verified","الاشتراك في Meta Verified يعطيك قناة دعم مباشرة — الوصول إلى إنسان حقيقي هو أصعب جزء في قضية الحساب المعطّل. إذا كان حسابك الرئيسي معطّلاً، اشترك على حساب آخر تملكه وتواصل مع الدعم منه عن قضيتك. هذا يعطيك محادثة أسرع، لكنه لا يضمن الاسترجاع."]],
+ fbTitle:"الاسترجاع عبر Facebook ومركز الحسابات", fbSub:"إذا كانت حساباتك مرتبطة، فقد يكون لديك طريق آخر.",
+ fbBody:"إذا كان إنستغرامك مرتبطاً بـ Facebook عبر مركز الحسابات وما زلت تسيطر على Facebook، جرّب «تسجيل الدخول بـ Facebook» في شاشة الدخول — أحياناً يتجاوز كلمة مرور المخترق. إذا اختُرق الحسابان معاً، أمّن Facebook واسترجعه أولاً، ثم استخدمه لاسترجاع إنستغرام.",
+ scamTitle:"احذر عمليات احتيال الاسترجاع", scamSub:"من يبحث عن المساعدة هو الهدف الأول للمحتالين.",
+ scams:[
+  "إنستغرام لا تتواصل معك أبداً برسالة خاصة عن أمن الحساب. أي شخص يراسلك عارضاً «استرجاع» حسابك محتال.",
+  "أرقام «دعم إنستغرام» المزيفة تظهر في الإعلانات. إنستغرام ليس لديها دعم هاتفي — لا تتصل بأي رقم.",
+  "من يعدك باسترجاع مضمون خلال ساعة مقابل مال يكذب. لا أحد يستطيع تجاوز طابور مراجعة Meta."],
+ lockTitle:"عدت إلى حسابك؟ اقفله جيداً", lockSub:"العودة نصف العمل فقط — أمّنه حتى لا يتكرر الأمر في اليوم نفسه.",
+ lockList:[
+  "ضع كلمة مرور جديدة قوية لا تستخدمها في أي مكان آخر.",
+  "سجّل الخروج من كل الجلسات والأجهزة الغريبة في إعدادات الأمان.",
+  "فعّل التحقق بخطوتين (2FA)، بتطبيق مصادقة لا برسائل SMS إن أمكن.",
+  "افحص التطبيقات والمواقع الخارجية التي تصل إلى حسابك وأزل ما لا تعرفه.",
+  "تأكد أن بريد ورقم الاسترجاع لك وصحيحان."],
+ prevTitle:"كيف لا تُخترق مرة أخرى", prevSub:"أغلب الاختراقات تأتي من مصادر متوقعة قليلة.",
+ prevCards:[
+  ["التصيّد بالبريد","السبب الأكبر: بريد مزيف عن مخالفة حقوق نشر في منشورك، أو عرض شارة توثيق — كلاهما لسرقة دخولك. إنستغرام لا تطلب كلمة مرورك بالبريد."],
+  ["إعادة استخدام كلمة المرور","إذا استخدمت كلمة المرور نفسها في إنستغرام وموقع آخر يُخترق لاحقاً، يجرّب المخترقون تلك البيانات في كل مكان. استخدم كلمة مرور خاصة لإنستغرام."]],
+ chanTitle:"املأ النموذج، ثم اختر من أين ترسله:",
+ waBtn:"أرسل عبر واتساب", igBtn:"أرسل عبر إنستغرام", copyBtn:"انسخ الرسالة",
+ chanNote:"واتساب يفتح مع الرسالة جاهزة. إنستغرام لا يقبل رسالة جاهزة — اضغط «انسخ الرسالة» أولاً ثم الصقها في المحادثة.",
+ copied:"تم النسخ ✓ الصقها الآن في الرسالة",
+ msgIntro:"مرحباً، أطلب تقييم قضية من srdana.com",
+ faq:[
+  ["هل يمكن استرجاع حساب مخترق؟","في أغلب الأحيان نعم، إذا سلكت الطريق الرسمي وأكّدت هويتك. لكن Meta لا تحدد وقتاً ولا أحد يستطيع الضمان."],
+  ["غيّر المخترق بريدي، هل يعود الحساب؟","نعم في حالات كثيرة. افحص بريدك القديم أولاً عن رابط عكس التغيير. إذا فاتت تلك الفرصة، نموذج «حسابي مخترق» ما زال يحوّلك إلى مراجعة أمنية وتأكيد هوية."],
+  ["كم يستغرق الاسترجاع؟","يختلف. الحالات البسيطة التي ما زلت تصل فيها إلى البريد أو الرقم تُحل من دقائق إلى أيام. الحالات الصعبة التي تحتاج تأكيد هوية تستغرق من يوم إلى أسابيع."],
+  ["لا أصل إلى بريدي ورقمي، ماذا أفعل؟","ابدأ من instagram.com/hacked واطلب الدعم من هاتفك. إذا كانت صورك في الحساب ففيديو السيلفي أسرع طريق؛ وإلا قد تُطلب هوية رسمية."],
+  ["هل يساعد Meta Verified الحساب المعطّل؟","قد يساعدك على الوصول إلى الدعم أسرع، لأن له قناة مباشرة. يمكنك الاشتراك على حساب آخر للتواصل عن حسابك المعطّل. لا يضمن الاسترجاع، لكنه طريق رسمي."],
+  ["هل أدفع لخدمة استرجاع؟","الدفع لـ Meta نفسها عبر Meta Verified طبيعي. الدفع لشخص غريب يعدك بالاسترجاع احتيال في أغلب الأحيان. نحن لا نأخذ المال إلا بعد الاسترجاع الناجح."],
+  ["حسابي محذوف لا معطّل؟","إذا عطّلته إنستغرام، اطلب مراجعة بالطريق الرسمي. إذا حُذف كلياً ومرّت مدة الحذف، قد لا يمكن الاسترجاع — لكن تجربة الطريق الرسمي تستحق قبل الاستسلام."],
+  ["هل أعطيكم كلمة مروري؟","لا، أبداً. نحن لا نطلب كلمة المرور ولا نحتاجها. ابتعد عن أي شخص يطلبها منك."]]
+});
+Object.assign(T.en,{
+ navChecker:"Checker", navGuide:"Guide", navFaq:"FAQ", navContact:"Contact",
+ diagTitle:"First, work out what actually happened", diagSub:"People waste hours on the wrong fix because they assume “hacked” when it is something else. Name your situation first.",
+ diagCards:[
+  ["Hacked","Someone else controls your account: you cannot log in, your password or email was changed, or there are posts and messages you never made."],
+  ["Disabled or suspended","The account is gone and you may see a message saying it was disabled for breaking the rules. This needs an appeal, not a password reset."],
+  ["Deactivated","The account is temporarily switched off — usually you did it yourself, or it is a temporary block. This is the least serious case."]],
+ first5Title:"Do these things in the first five minutes", first5Sub:"Speed matters at the start, because some options have a short window.",
+ first5:[
+  "Check your email inbox for a message from security@mail.instagram.com. If it says your email was changed, it contains a “secure my account” link that can undo the change — use it immediately.",
+  "Try logging in normally: maybe only one small detail changed, or your session is still active on another device.",
+  "Secure your email first: if the hacker also controls your email, they can simply take the account again after you recover it. Change the email password before anything else.",
+  "Do not pay the hacker and do not negotiate: there is no guarantee they will return the account — you would only lose the money too."],
+ hardTitle:"The harder cases", hardSub:"These come back too, but only by the right route and with patience.",
+ hardCards:[
+  ["The hacker changed your email and phone","The hardest case, and still recoverable. The “My account was hacked” form routes your case to a security review and the key is identity verification — a video selfie or government ID. Submit one clean request, then wait for the reply; submitting again and again from different phones and browsers reads as suspicious behaviour and slows everything down."],
+  ["The hacker turned on 2FA","You will hit a verification screen you cannot pass. On that screen look for “Need more help?” — it routes you to identity verification, which is the way around attacker-set 2FA. If you set up 2FA yourself before the hack and saved backup codes, use those; if not, go straight to the identity route."]],
+ disTitle:"Disabled or suspended accounts", disSub:"Often the hacker posts scam content and Instagram disables the account — then you have two problems: recovering access and appealing the disable. Handle both; one does not fix the other.",
+ disCards:[
+  ["The free route: appeal in the app","When you try to open a disabled account, Instagram usually shows whether you can appeal. Write the request calmly and factually: your username, what happened, and that you are ready to verify your identity. Anger and repeated resubmissions do not help — wait a few days between attempts."],
+  ["The paid route: Meta Verified","Subscribing to Meta Verified gives you a live support channel — reaching an actual person is the hardest part of a disabled-account case. If your main account is the disabled one, subscribe on another account you own and contact support from there about your case. It gets you a faster conversation; it does not guarantee recovery."]],
+ fbTitle:"Recover through Facebook and Accounts Center", fbSub:"If your accounts are linked, you may have another way in.",
+ fbBody:"If your Instagram is linked to Facebook through Accounts Center and you still control that Facebook account, try “Log in with Facebook” on the login screen — it can sometimes bypass the hacker's password entirely. If both accounts were hacked, secure and recover Facebook first, then use it to pull Instagram back.",
+ scamTitle:"Watch out for recovery scams", scamSub:"People searching for help are exactly who scammers target.",
+ scams:[
+  "Instagram will never contact you by direct message about account security. Anyone who DMs you offering to “restore” your account is a scammer.",
+  "Fake “Instagram support” phone numbers appear in ads. Instagram does not offer phone support — do not call any number.",
+  "Anyone promising guaranteed recovery within an hour for a fee is lying. No service can jump ahead of Meta's own review queue."],
+ lockTitle:"Back in? Lock it down", lockSub:"Getting back in is only half the job — secure it properly so it does not happen again the same day.",
+ lockList:[
+  "Set a new, strong password you do not use anywhere else.",
+  "Log out of all unknown sessions and devices in your security settings.",
+  "Turn on two-factor authentication (2FA), with an authenticator app rather than SMS where possible.",
+  "Check which third-party apps have access and remove anything you do not recognise.",
+  "Confirm your recovery email and phone number are yours and correct."],
+ prevTitle:"How to avoid getting hacked again", prevSub:"Most hacks come from a few predictable sources.",
+ prevCards:[
+  ["Phishing emails","The biggest cause: fake emails claiming a copyright violation on your post, or offering a verification badge — both designed to steal your login. Instagram will not ask for your password by email."],
+  ["Password reuse","If you use the same password on Instagram and a site that later gets breached, attackers run those details everywhere. Use a unique password for Instagram."]],
+ chanTitle:"Fill in the form, then choose where to send it:",
+ waBtn:"Send via WhatsApp", igBtn:"Send via Instagram", copyBtn:"Copy the message",
+ chanNote:"WhatsApp opens with the message ready. Instagram cannot prefill a message — tap “Copy the message” first, then paste it into the DM.",
+ copied:"Copied ✓ now paste it into the message",
+ msgIntro:"Hello, I am requesting a case assessment from srdana.com",
+ faq:[
+  ["Can a hacked account be recovered?","Usually yes, if you follow the official route and confirm your identity. But Meta publishes no timeframe and nobody can guarantee it."],
+  ["The hacker changed my email — can it come back?","Yes, in many cases. First check your old email for the link that reverses the change. If that window has passed, the “My account was hacked” flow still routes you to a security review and identity verification."],
+  ["How long does recovery take?","It varies. Simple cases where you still have your email or phone can resolve in minutes to a couple of days. Harder cases needing identity verification usually take a day to a couple of weeks."],
+  ["I have no access to my email or phone — what now?","Start at instagram.com/hacked and request support from your phone. If the account has photos of you, the video selfie is usually fastest; otherwise a government ID may be asked."],
+  ["Does Meta Verified help a disabled account?","It can help you reach support faster, since it comes with a live channel. You can subscribe on another account to contact support about your disabled one. It does not guarantee recovery, but it is a legitimate route."],
+  ["Should I pay a recovery service?","Paying Meta directly through Meta Verified is fine. Paying a stranger who promises recovery is almost always a scam. We take payment only after successful recovery."],
+  ["What if my account was deleted, not disabled?","If Instagram disabled it, appeal through the official process. If it was fully deleted and the deletion window has passed, recovery may not be possible — but the official flow is still worth trying before giving up."],
+  ["Should I give you my password?","No, never. We do not ask for it and do not need it. Stay away from anyone who asks for your password."]]
+});
+
 var cur = "ku", picked = null;
 function el(id){return document.getElementById(id)}
 function render(){
@@ -429,6 +694,17 @@ function render(){
   el("faqList").innerHTML = t.faq.map(function(f){
     return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>";
   }).join("");
+  function cards(id, arr){ el(id).innerHTML = arr.map(function(c){
+    return '<div class="gcard"><span class="tag">'+c[0].split(" ")[0]+'</span><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';
+  }).join(""); }
+  function checks(id, arr){ el(id).innerHTML = arr.map(function(x){ return "<li><span>"+x+"</span></li>"; }).join(""); }
+  cards("diagCards", t.diagCards);
+  checks("first5List", t.first5);
+  cards("hardCards", t.hardCards);
+  cards("disCards", t.disCards);
+  checks("scamList", t.scams);
+  checks("lockList", t.lockList);
+  cards("prevCards", t.prevCards);
   el("result").style.display = "none";
 }
 function fillSelect(sel, items){
@@ -453,19 +729,45 @@ el("checkBtn").onclick = function(){
   r.style.display = "block";
   r.scrollIntoView({behavior:"smooth", block:"nearest"});
 };
-el("caseForm").addEventListener("submit", function(e){
-  e.preventDefault();
+function composeMsg(){
   var t = T[cur];
-  var lines = [
+  return [t.msgIntro, "",
     t.fName+": "+el("cName").value.trim(),
     "Instagram: @"+el("cHandle").value.trim().replace(/^@/,""),
     t.qWhat+" "+el("cSit").value,
     t.fContact+": "+el("cContact").value.trim(),
-    "", el("cMsg").value.trim()
-  ];
-  location.href = "mailto:d@srdana.com?subject="+encodeURIComponent(t.mailSubject)+
-    "&body="+encodeURIComponent(lines.join("\n"));
-});
+    "", el("cMsg").value.trim()].join("\n");
+}
+function formOk(){
+  var f = el("caseForm");
+  if(!f.checkValidity()){ f.reportValidity(); return false; }
+  return true;
+}
+el("waBtn").onclick = function(){
+  if(!formOk()) return;
+  window.open("https://wa.me/9647834377373?text="+encodeURIComponent(composeMsg()), "_blank");
+};
+el("igBtn").onclick = function(){
+  if(!formOk()) return;
+  copyMsg();
+  window.open("https://ig.me/m/sir.d4na", "_blank");
+};
+function copyMsg(){
+  var t = T[cur], msg = composeMsg();
+  function done(){ el("chanNote").textContent = t.copied; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = msg; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+el("copyBtn").onclick = function(){ if(formOk()) copyMsg(); };
+el("caseForm").addEventListener("submit", function(e){ e.preventDefault(); });
 render();
 </script>
 <!-- ════════════════════════════════════════════════════════════════════════
