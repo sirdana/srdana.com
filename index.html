@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("sd_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="description" content="Sir Dana — Account Security. Free Instagram account recovery checker: hacked, disabled, locked or 2FA problems. Kurdish, Arabic and English. No password ever required." />
 <link rel="icon" href="data:," />
 <title>Sir Dana — Account Security</title>
@@ -223,7 +224,7 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){nav.main{display:none}.burger{display:flex}.b3,.steps{grid-template-columns:1fr}.b2,.helpgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.mockbody{grid-template-columns:1fr}.side{display:none}.hero{padding-top:80px}section.feat{padding-top:76px}}
-@media(max-width:560px){.hright .langs{display:none}.head-cta{display:none}.frow,.chan-row{grid-template-columns:1fr}.mainpane{padding:22px 18px}.formcard{padding:24px 18px}.fgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.head-cta{display:none}.hbar{padding:0 14px;gap:10px}.hright{gap:8px}.langs{padding:2px}.langs button{font-size:11.5px;padding:4px 8px}.logo small{display:none}}@media(max-width:400px){.logo>span:last-child{display:none}.langs button{padding:4px 7px}}@media(max-width:560px){.frow,.chan-row{grid-template-columns:1fr}.mainpane{padding:22px 18px}.formcard{padding:24px 18px}.fgrid{grid-template-columns:1fr}}
 
 /* ===== case form: beautified ===== */
 .formcard{position:relative;max-width:700px;border-radius:24px;padding:38px 36px 32px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 40%,rgba(94,106,210,.05)),rgba(13,14,17,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid transparent;background-clip:padding-box;box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 90px rgba(94,106,210,.16),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -308,6 +309,55 @@ html[dir=rtl] .formcard select{padding-inline-end:44px}
 .chan-row .btn:active,.formcard .btn.copy:active{transform:translateY(0) scale(.985)}
 @media(max-width:560px){.formcard{padding:28px 20px 24px;border-radius:20px}.plat-opts .plat{padding:17px 6px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.mock{transform:none}}
+
+/* ===== theme toggle + light (white) theme ===== */
+.theme-toggle{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:9px;color:var(--ink);transition:.18s;padding:0}
+.theme-toggle:hover{border-color:rgba(130,143,255,.6);transform:translateY(-1px)}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .ic-moon{display:none}
+html[data-theme=light] .theme-toggle{background:rgba(0,0,0,.03)}
+html[data-theme=light] .theme-toggle .ic-sun{display:none}
+html[data-theme=light] .theme-toggle .ic-moon{display:block}
+html[data-theme=light]{--bg:#ffffff;--panel:#f7f8f8;--panel2:#ffffff;--panel3:#eef0f2;--line:rgba(11,12,14,.09);--line2:rgba(11,12,14,.16);--ink:#0b0c0e;--body:#3c4149;--muted:#6b7280;--indigo:#5e6ad2;--indigo2:#4a55c4;--soft:rgba(94,106,210,.1)}
+html[data-theme=light] body{background:var(--bg)}
+html[data-theme=light] header{background:rgba(255,255,255,.8)}
+html[data-theme=light] .mega{background:rgba(255,255,255,.98);box-shadow:0 24px 60px rgba(15,18,40,.16),inset 0 1px 0 #fff}
+html[data-theme=light] .navitem>a:hover,html[data-theme=light] .navitem.open>a,html[data-theme=light] .mega a:hover,html[data-theme=light] .side a:hover{background:rgba(11,12,14,.05)}
+html[data-theme=light] .langs{background:rgba(11,12,14,.04)}
+html[data-theme=light] .langs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(15,18,40,.14)}
+html[data-theme=light] .btn{background:#0b0c0e;color:#fff;border-color:#0b0c0e;box-shadow:none}
+html[data-theme=light] .btn:hover{background:#26282e;box-shadow:0 6px 20px rgba(11,12,14,.22)}
+html[data-theme=light] .btn.ghost,html[data-theme=light] .btn.copy{background:rgba(11,12,14,.03);color:var(--ink);border-color:var(--line2)}
+html[data-theme=light] .btn.ghost:hover,html[data-theme=light] .btn.copy:hover{background:rgba(11,12,14,.07);color:var(--ink)}
+html[data-theme=light] .formcard .btn.wa{background:linear-gradient(135deg,#2ee06f,#16a34a);color:#fff;border:0}
+html[data-theme=light] .formcard .btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:0}
+html[data-theme=light] .burger{background:rgba(11,12,14,.03)}
+html[data-theme=light] .mmenu{background:rgba(255,255,255,.97)}
+html[data-theme=light] .hero::after{background-image:linear-gradient(rgba(11,12,14,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,12,14,.05) 1px,transparent 1px)}
+html[data-theme=light] .eyebrow{background:rgba(11,12,14,.03)}
+html[data-theme=light] h1,html[data-theme=light] .bigcta h2{background:linear-gradient(180deg,#0b0c0e 30%,rgba(11,12,14,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=light] .mock{background:linear-gradient(180deg,#ffffff,#f7f8f8);box-shadow:0 40px 100px rgba(15,18,40,.16),inset 0 1px 0 #fff}
+html[data-theme=light] .mockbar,html[data-theme=light] .side{background:rgba(11,12,14,.02)}
+html[data-theme=light] .mockurl{background:rgba(11,12,14,.04)}
+html[data-theme=light] .opt{background:rgba(11,12,14,.03)}
+html[data-theme=light] .opt.on{color:var(--ink)}
+html[data-theme=light] select,html[data-theme=light] input[type=text],html[data-theme=light] textarea,html[data-theme=light] .handle-wrap{background:rgba(11,12,14,.025)}
+html[data-theme=light] select option{background:#fff;color:var(--ink)}
+html[data-theme=light] .asks{background:rgba(11,12,14,.04)}
+html[data-theme=light] tbody tr:hover{background:rgba(11,12,14,.03)}
+html[data-theme=light] .formcard{background:linear-gradient(180deg,#ffffff,#f7f8f8);box-shadow:0 40px 110px rgba(15,18,40,.14),0 0 90px rgba(94,106,210,.12),inset 0 1px 0 #fff}
+html[data-theme=light] .formcard input[type=text],html[data-theme=light] .formcard select,html[data-theme=light] .formcard textarea,html[data-theme=light] .formcard .handle-wrap{background:rgba(11,12,14,.025)}
+html[data-theme=light] .formcard input[type=text]:hover,html[data-theme=light] .formcard select:hover,html[data-theme=light] .formcard textarea:hover{border-color:rgba(11,12,14,.3)}
+html[data-theme=light] .formcard input:not(:placeholder-shown),html[data-theme=light] .formcard textarea:not(:placeholder-shown){background:rgba(94,106,210,.06)}
+html[data-theme=light] .plat-opts .plat{background:linear-gradient(180deg,rgba(11,12,14,.03),rgba(11,12,14,.01))}
+html[data-theme=light] .plat-opts .plat:hover{border-color:rgba(11,12,14,.3)}
+html[data-theme=light] .plat-opts .plat.on{color:var(--ink)}
+html[data-theme=light] .plat-head{background:linear-gradient(135deg,rgba(94,106,210,.1),rgba(168,85,247,.05))}
+html[data-theme=light] .dropzone{background:radial-gradient(300px 130px at 50% 0,rgba(94,106,210,.1),transparent 70%),rgba(11,12,14,.015)}
+html[data-theme=light] .shot-prev{background:linear-gradient(135deg,rgba(94,106,210,.09),rgba(11,12,14,.02))}
+html[data-theme=light] .shot-prev img{border-color:var(--line)}
+html[data-theme=light] .shot-prev button{background:rgba(11,12,14,.04)}
+html[data-theme=light] footer{background:rgba(11,12,14,.015)}
 </style>
 </head>
 <body>
@@ -336,6 +386,7 @@ html[dir=rtl] .formcard select{padding-inline-end:44px}
     <div class="hright">
       <div class="langs"><button type="button" data-lang="ku">کوردی</button><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn small head-cta" href="#case" data-k="helpCta"></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="White / black theme" aria-pressed="false"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -1216,50 +1267,18 @@ render();
   }
 })();
 </script>
-<!-- ════════════════════════════════════════════════════════════════════════
-  srdana.com — visitor-statistics consent banner + beacon (added 2026-12-08).
-  IMPORTANT: this block lives just before </body> in index.html. Artifact
-  re-exports OVERWRITE index.html — re-apply this block after every export.
-  How it works: banner asks consent (Kurdish). Accept → choice saved in
-  localStorage and a beacon goes to the Sir Dana Worker POST /visit, which
-  logs day/time, page, referrer, country/city (from Cloudflare), device.
-  No IPs or names are stored. Dana views it at /app/admin/visits.
-  ════════════════════════════════════════════════════════════════════════ -->
-<div id="sd-consent" dir="rtl" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:rgba(10,10,10,.97);border:1px solid #c9a227;border-radius:14px;padding:14px 16px;color:#e8e3d5;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.6)">
-  <p style="margin:0 0 10px;font-size:14px;line-height:1.9">ئەم سایتە ئاماری سەردان تۆمار دەکات (وڵات و شار، کات، ئامێر) بۆ باشترکردنی خزمەتگوزارییەکە. هیچ زانیارییەکی کەسی تۆمار ناکرێت.</p>
-  <div style="display:flex;gap:10px">
-    <button id="sd-consent-yes" style="flex:1;background:#c9a227;color:#000;border:0;border-radius:10px;padding:10px;font-size:15px;font-weight:700;cursor:pointer">قبوڵ دەکەم</button>
-    <button id="sd-consent-no" style="flex:1;background:transparent;color:#e8e3d5;border:1px solid #555;border-radius:10px;padding:10px;font-size:15px;cursor:pointer">ڕەت دەکەمەوە</button>
-  </div>
-</div>
 <script>
-(function () {
-  var ENDPOINT = "https://sirdana-autoreply.e3tex5209.workers.dev/visit";
-  function send() {
-    try {
-      var data = JSON.stringify({ p: location.pathname, r: document.referrer || "" });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(ENDPOINT, new Blob([data], { type: "text/plain;charset=UTF-8" }));
-      } else {
-        fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: data, keepalive: true }).catch(function () {});
-      }
-    } catch (e) {}
-  }
-  var choice = null;
-  try { choice = localStorage.getItem("sd_consent"); } catch (e) {}
-  if (choice === "1") { send(); return; }
-  if (choice === "0") { return; }
-  var box = document.getElementById("sd-consent");
-  if (!box) return;
-  box.style.display = "block";
-  document.getElementById("sd-consent-yes").addEventListener("click", function () {
-    try { localStorage.setItem("sd_consent", "1"); } catch (e) {}
-    box.style.display = "none";
-    send();
-  });
-  document.getElementById("sd-consent-no").addEventListener("click", function () {
-    try { localStorage.setItem("sd_consent", "0"); } catch (e) {}
-    box.style.display = "none";
+(function(){
+  var btn=document.getElementById("themeToggle");
+  function sync(){ var light=document.documentElement.getAttribute("data-theme")==="light";
+    if(btn) btn.setAttribute("aria-pressed", light?"true":"false"); }
+  sync();
+  if(btn) btn.addEventListener("click",function(){
+    var light=document.documentElement.getAttribute("data-theme")==="light";
+    if(light){ document.documentElement.removeAttribute("data-theme"); }
+    else{ document.documentElement.setAttribute("data-theme","light"); }
+    try{ localStorage.setItem("sd_theme", light?"dark":"light"); }catch(e){}
+    sync();
   });
 })();
 </script>
