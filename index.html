@@ -57,6 +57,18 @@
   .ambient::before{content:"";position:absolute;width:560px;height:560px;top:-190px;right:-130px;border-radius:50%;background:#ecd6ba;filter:blur(80px);opacity:.75;animation:drift 16s ease-in-out infinite alternate}
   .ambient::after{content:"";position:absolute;width:480px;height:480px;bottom:-200px;left:-140px;border-radius:50%;background:#dde2cd;filter:blur(85px);opacity:.7;animation:drift 20s ease-in-out infinite alternate-reverse}
   @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-36px,28px) scale(1.06)}}
+  /* ---------- aurora blur glow (added 2026-12-11 at Dana's request) ---------- */
+  .aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:multiply;will-change:transform}
+  .aurora i:nth-child(1){width:62vmax;height:62vmax;top:-28vmax;left:-18vmax;background:radial-gradient(circle at 35% 35%, rgba(94,234,212,.55), rgba(94,234,212,0) 65%);animation:auroraA 26s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:58vmax;height:58vmax;top:-22vmax;right:-20vmax;background:radial-gradient(circle at 60% 40%, rgba(196,181,253,.55), rgba(196,181,253,0) 65%);animation:auroraB 32s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:54vmax;height:54vmax;bottom:-26vmax;left:8vmax;background:radial-gradient(circle at 45% 55%, rgba(125,211,252,.45), rgba(125,211,252,0) 65%);animation:auroraC 38s ease-in-out infinite alternate}
+  .aurora i:nth-child(4){width:46vmax;height:46vmax;bottom:-18vmax;right:4vmax;background:radial-gradient(circle at 55% 45%, rgba(249,213,141,.55), rgba(249,213,141,0) 65%);animation:auroraA 30s ease-in-out infinite alternate-reverse}
+  @keyframes auroraA{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,6vmax) scale(1.12)}}
+  @keyframes auroraB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-8vmax,9vmax) scale(.96)}}
+  @keyframes auroraC{from{transform:translate(0,0) scale(.98)}to{transform:translate(7vmax,-7vmax) scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
+
   .wrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:20px 22px 118px}
   h2[id]{scroll-margin-top:18px}
 
@@ -1408,6 +1420,7 @@
 </div>
 
 <div class="ambient" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <!-- FULL-SCREEN MENU -->
 <div class="overlay" id="menuOverlay" aria-hidden="true">
