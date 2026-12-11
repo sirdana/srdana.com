@@ -358,6 +358,58 @@ html[data-theme=light] .shot-prev{background:linear-gradient(135deg,rgba(94,106,
 html[data-theme=light] .shot-prev img{border-color:var(--line)}
 html[data-theme=light] .shot-prev button{background:rgba(11,12,14,.04)}
 html[data-theme=light] footer{background:rgba(11,12,14,.015)}
+
+/* ===== smooth opening + platform rules ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.mega{transition:opacity .38s var(--ease),transform .38s var(--ease),visibility .38s;transform:translate(-50%,10px) scale(.985);transform-origin:top center}
+html[dir=rtl] .mega{transform:translate(50%,10px) scale(.985)}
+.navitem:hover .mega,.navitem.open .mega{transform:translate(-50%,0) scale(1)}
+html[dir=rtl] .navitem:hover .mega,html[dir=rtl] .navitem.open .mega{transform:translate(50%,0) scale(1)}
+.mega a{opacity:0;transform:translateY(7px);transition:opacity .4s var(--ease),transform .4s var(--ease),background .15s}
+.navitem:hover .mega a,.navitem.open .mega a,.navitem:focus-within .mega a{opacity:1;transform:none}
+.navitem:focus-within .mega{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+html[dir=rtl] .navitem:focus-within .mega{transform:translate(50%,0) scale(1)}
+.navitem:hover .mega a:nth-child(2),.navitem.open .mega a:nth-child(2){transition-delay:.05s}
+.navitem:hover .mega a:nth-child(3),.navitem.open .mega a:nth-child(3){transition-delay:.1s}
+.navitem:hover .mega a:nth-child(4),.navitem.open .mega a:nth-child(4){transition-delay:.15s}
+.navitem:hover .mega a:nth-child(5),.navitem.open .mega a:nth-child(5){transition-delay:.2s}
+.navitem:hover .mega a:nth-child(6),.navitem.open .mega a:nth-child(6){transition-delay:.25s}
+.navitem>a .chev{transition:transform .4s var(--ease)}
+.navitem:hover>a .chev,.navitem.open>a .chev{transform:rotate(180deg)}
+.mmenu{transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;transform:translateY(-14px)}
+.mmenu.open{transform:none}
+.mmenu>*{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.mmenu.open>*{opacity:1;transform:none}
+.mmenu.open>*:nth-child(1){transition-delay:.03s}.mmenu.open>*:nth-child(2){transition-delay:.06s}.mmenu.open>*:nth-child(3){transition-delay:.09s}.mmenu.open>*:nth-child(4){transition-delay:.12s}.mmenu.open>*:nth-child(5){transition-delay:.15s}.mmenu.open>*:nth-child(6){transition-delay:.18s}.mmenu.open>*:nth-child(7){transition-delay:.21s}.mmenu.open>*:nth-child(8){transition-delay:.24s}.mmenu.open>*:nth-child(9){transition-delay:.27s}.mmenu.open>*:nth-child(10){transition-delay:.3s}.mmenu.open>*:nth-child(11){transition-delay:.33s}.mmenu.open>*:nth-child(12){transition-delay:.36s}.mmenu.open>*:nth-child(n+13){transition-delay:.39s}
+.rv{transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+#result{animation:pop .6s var(--ease)}
+#result ol li{animation:faqin .55s var(--ease) both}
+#result ol li:nth-child(2){animation-delay:.07s}#result ol li:nth-child(3){animation-delay:.14s}#result ol li:nth-child(4){animation-delay:.21s}#result ol li:nth-child(5){animation-delay:.28s}
+.acc{overflow:hidden}
+#faqList details p{animation:none}
+#faqList summary::after{transition:transform .45s var(--ease),color .2s}
+#faqList details[open] summary{color:var(--indigo2)}
+/* rules in hamburger */
+.rules-sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 14px}
+.rgroup{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:rgba(255,255,255,.02);overflow:hidden;transition:border-color .35s var(--ease)}
+html[data-theme=light] .rgroup{background:rgba(11,12,14,.02)}
+.rgroup.open{border-color:rgba(130,143,255,.45)}
+.rhead{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:16px;color:var(--ink);font-size:16.5px;font-weight:600;text-align:start}
+.rhead .picon{width:26px;height:26px}
+.rhead .rcount{margin-inline-start:auto;color:var(--muted);font-size:12px;font-weight:500}
+.rhead .rchev{flex:none;color:var(--muted);font-size:13px;transition:transform .45s var(--ease)}
+.rgroup.open .rchev{transform:rotate(180deg)}
+.rlist{padding:2px 16px 12px}
+.rlist details{border-top:1px solid var(--line)}
+.rlist summary{list-style:none;cursor:pointer;padding:13px 2px;color:var(--body);font-size:14.5px;font-weight:550;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:color .2s}
+.rlist summary::-webkit-details-marker{display:none}
+.rlist summary:hover{color:var(--ink)}
+.rlist summary::after{content:"+";flex:none;color:var(--muted);font-size:19px;font-weight:300;transition:transform .45s var(--ease)}
+.rlist details[open] summary{color:var(--indigo2)}
+.rlist details[open] summary::after{transform:rotate(45deg)}
+.rlist details p{margin:0;padding:0 2px 15px;color:var(--muted);font-size:13.5px;line-height:1.75}
+.plat-head h3,.plat-head p{animation:faqin .5s var(--ease)}
+@media(prefers-reduced-motion:reduce){.mega a,.mmenu>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -379,6 +431,13 @@ html[data-theme=light] footer{background:rgba(11,12,14,.015)}
           <a href="#disabled"><b data-k="disTitle"></b><span data-k="disSub"></span></a>
           <a href="#scams"><b data-k="scamTitle"></b><span data-k="scamSub"></span></a>
           <a href="#lockdown"><b data-k="lockTitle"></b><span data-k="lockSub"></span></a>
+        </div></div>
+      <div class="navitem"><a href="#rules" data-open-rules=""><span data-k="navRules"></span><span class="chev">▾</span></a>
+        <div class="mega">
+          <a href="#rules" data-open-rules="Instagram"><b>Instagram</b><span data-k="rulesSub"></span></a>
+          <a href="#rules" data-open-rules="TikTok"><b>TikTok</b><span data-k="rulesSub"></span></a>
+          <a href="#rules" data-open-rules="Snapchat"><b>Snapchat</b><span data-k="rulesSub"></span></a>
+          <a href="#rules" data-open-rules="Facebook"><b>Facebook</b><span data-k="rulesSub"></span></a>
         </div></div>
       <div class="navitem"><a href="#faq"><span data-k="navFaq"></span></a></div>
       <div class="navitem"><a href="#case"><span data-k="navContact"></span></a></div>
@@ -405,6 +464,9 @@ html[data-theme=light] footer{background:rgba(11,12,14,.015)}
   <a class="mlink" href="#scams"><span data-k="scamTitle"></span><span>←</span></a>
   <a class="mlink" href="#lockdown"><span data-k="lockTitle"></span><span>←</span></a>
   <a class="mlink" href="#prevent"><span data-k="prevTitle"></span><span>←</span></a>
+  <div class="grp" id="rules" data-k="navRules"></div>
+  <p class="rules-sub" data-k="rulesSub"></p>
+  <div id="rulesMenu"></div>
   <div class="grp" data-k="navContact"></div>
   <a class="mlink" href="#help"><span data-k="helpTitle"></span><span>←</span></a>
   <a class="mlink" href="#faq"><span data-k="faqTitle"></span><span>←</span></a>
@@ -989,6 +1051,33 @@ Object.assign(T.en,{
   ["Should I give you my password?","No, never. We do not ask for it and do not need it. Stay away from anyone who asks for your password."]]
 });
 
+
+/* ---- Platform rules (added 2026-12-11): each platform its own list ---- */
+var PLAT_ICONS = {
+ Instagram:'<svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradRules" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradRules)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradRules)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>',
+ TikTok:'<svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#25f4ee" transform="translate(-.8 .5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fe2c55" transform="translate(.8 -.5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="currentColor"/></svg>',
+ Snapchat:'<svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5" fill="#fffc00"/><path d="M12 4.2c2.5 0 4.1 1.9 4.1 4.4 0 .8.1 1.7.3 2.5.1.6.6 1 1.2 1.2.5.1.6.8.2 1.1-.4.3-1 .5-1.3.9-.2.2-.2.6-.1.9.1.5-.3.8-.8.8-.7 0-1.2-.3-1.9-.3-.7 0-1.2.6-1.7.6s-1-.6-1.7-.6c-.7 0-1.2.3-1.9.3-.5 0-.9-.3-.8-.8.1-.3.1-.7-.1-.9-.3-.4-.9-.6-1.3-.9-.4-.3-.3-1 .2-1.1.6-.2 1.1-.6 1.2-1.2.2-.8.3-1.7.3-2.5 0-2.5 1.6-4.4 4.1-4.4z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>',
+ Facebook:'<svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.6 21.2v-7.1h2.4l.4-2.9h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.6-.1-1.3-.2-2.1-.2-2.2 0-3.6 1.3-3.6 3.7v2.4H8.3v2.9h2.5v7.1a10 10 0 0 0 2.8 0z" fill="#fff"/></svg>'};
+var openRulePlat = null;
+function renderRules(t){
+  var box = el("rulesMenu"); if(!box || !t.rulePlats) return;
+  box.innerHTML = ["Instagram","TikTok","Snapchat","Facebook"].map(function(pl){
+    var items = t.rulePlats[pl] || [];
+    return '<div class="rgroup'+(openRulePlat===pl?" open":"")+'" data-rplat="'+pl+'">'+
+      '<button type="button" class="rhead" aria-expanded="'+(openRulePlat===pl)+'">'+PLAT_ICONS[pl]+
+      '<span>'+pl+'</span><span class="rcount">'+items.length+" "+t.rulesCount+'</span><span class="rchev">▾</span></button>'+
+      '<div class="acc"'+(openRulePlat===pl?"":' style="height:0"')+'><div class="rlist">'+
+      items.map(function(r){ return "<details><summary>"+r[0]+'</summary><div class="acc"><p>'+r[1]+"</p></div></details>"; }).join("")+
+      "</div></div></div>";
+  }).join("");
+}
+
+
+/* ---- Platform rules data ---- */
+Object.assign(T.ku,{"navRules": "یاساکانی پلاتفۆرمەکان", "rulesSub": "هەر پلاتفۆرمێک یاسای خۆی هەیە — بزانە چی هەژمارەکەت دادەخات یان سنوورداری دەکات.", "rulesCount": "یاسا", "rulePlats": {"Instagram": [["ڕەسەنایەتی و خۆنواندن بە کەسی تر", "خۆت وەک کەسێکی تر یان براندێک نیشان بدەیت، هەژمارەکەت دادەخرێت. ناو و وێنەی خۆت بەکاربهێنە."], ["سپام و دەستکەوتی ساختە", "کڕینی فۆڵۆوەر و لایک، نامەی زۆر و دووبارە، یان بەکارهێنانی بۆت — هەژمارەکە سنووردار دەکرێت یان دادەخرێت."], ["فێڵ و ساختەکاری", "فرۆشتنی شتی ساختە، بەڵێنی درۆی پارە، یان دزینی زانیاری خەڵک — داخستنی ڕاستەوخۆیە."], ["مافی لەبەرگرتنەوە و نیشانەی بازرگانی", "پۆستکردنی مۆسیقا، ڤیدیۆ یان لۆگۆی کەسانی تر بەبێ مۆڵەت دەبێتە هۆی سڕینەوە و لە کۆتاییدا داخستنی هەژمارەکە."], ["قسەی ڕق و هەراسانکردن", "سووکایەتی بە نەتەوە، ئایین یان کەسێک، و هەڕەشەکردن — پۆستەکە دەسڕدرێتەوە و هەژمارەکەش دەکەوێتە مەترسی."], ["تووندوتیژی و ناوەڕۆکی مەترسیدار", "هاندانی تووندوتیژی، پیشاندانی کوشتن یان ئازاردانی ئاژەڵ قەدەغەیە."], ["ڕووتی و ناوەڕۆکی سێکسی", "ڕووتی و ناوەڕۆکی سێکسی دەسڕدرێتەوە؛ دووبارەکردنەوەی هەژمارەکە دادەخات."], ["خۆئازاردان", "هاندان یان پیشاندانی خۆکوشتن و خۆئازاردان قەدەغەیە و هەژمارەکە دادەخرێت."], ["کاڵای ڕێکخراو", "فرۆشتنی ماددەی هۆشبەر، چەک و دەرمانی بێ ڕەچەتە قەدەغەیە."], ["تایبەتمەندی کەسانی تر", "بڵاوکردنەوەی ژمارە، ناونیشان یان وێنەی تایبەتی کەسانی تر بەبێ ڕەزامەندییان قەدەغەیە."], ["دروستی هەژمار", "فرۆشتن و کڕینی هەژمار، بەکارهێنانی ئۆتۆمەیشن و بۆت، یان چوونە ژوورەوەی هەژماری کەسانی تر — هەمووی دەبێتە هۆی داخستن."], ["تەمەن ١٣+", "دەبێت تەمەنت لانیکەم ١٣ ساڵ بێت؛ هەژماری منداڵی خوار ئەو تەمەنە دەسڕدرێتەوە."]], "TikTok": [["کردەوە و چالێنجی مەترسیدار", "چالێنج و کردەوەی مەترسیدار کە خەڵک ئازار دەدات قەدەغەیە و ڤیدیۆکە لادەبرێت."], ["ڕق و هەراسانکردن", "سووکایەتی و هەڕەشە بەرامبەر کەس یان گرووپێک دەبێتە هۆی لابردن و باند."], ["ناوەڕۆکی سێکسی و ڕووتی", "ڕووتی و ناوەڕۆکی سێکسی قەدەغەیە، بەتایبەتی لە لایڤدا."], ["سەلامەتی منداڵان", "هەر ناوەڕۆکێک منداڵ بخاتە مەترسییەوە دەستبەجێ لادەبرێت و هەژمارەکە باند دەکرێت."], ["خۆئازاردان", "هاندانی خۆکوشتن یان خۆئازاردان قەدەغەیە."], ["تووندوتیژی و دیمەنی خوێناوی", "پیشاندانی تووندوتیژی ڕاستەقینە و دیمەنی خوێناوی سنووردار دەکرێت یان لادەبرێت."], ["کاڵای ڕێکخراو", "فرۆشتنی ماددەی هۆشبەر، چەک و کاڵای قەدەغەکراو قەدەغەیە."], ["سپام و دەستکەوتی ساختە", "کڕینی فۆڵۆوەر و لایک و بینین، یان دووبارە بڵاوکردنەوەی هەمان ڤیدیۆ — هەژمارەکە لە For You دەردەکرێت."], ["مافی لەبەرگرتنەوە و مۆسیقا", "بەکارهێنانی ڤیدیۆ و مۆسیقای کەسانی تر بەبێ مۆڵەت دەبێتە هۆی بێدەنگکردن یان لابردن."], ["زانیاری هەڵە", "بڵاوکردنەوەی هەواڵی درۆی مەترسیدار دەبێتە هۆی سنووردارکردنی هەژمارەکە."], ["خۆنواندن بە کەسی تر", "خۆت وەک کەسێکی تر نیشان بدەیت هەژمارەکەت باند دەکرێت."], ["دروستی هەژمار", "فۆڵۆوەری کڕاو و بۆت و هەژماری ساختە قەدەغەیە."], ["تەمەن ١٣+", "دەبێت تەمەنت لانیکەم ١٣ ساڵ بێت."]], "Snapchat": [["ناوەڕۆکی سێکسی لەگەڵ منداڵ", "سفر لێبوردن — هەژمارەکە دەستبەجێ دادەخرێت و ڕاپۆرت دەکرێت بۆ دەسەڵاتداران."], ["هەراسانکردن و سووکایەتی", "هەڕەشە و سووکایەتی بە کەسانی تر دەبێتە هۆی داخستنی هەژمارەکە."], ["خۆنواندن بە کەسی تر", "خۆت وەک کەسێکی تر نیشان بدەیت هەژمارەکەت دادەخرێت."], ["سپام و فێڵ", "نامەی سپام، لینکی فێڵ و فرۆشتنی ساختە قەدەغەیە."], ["فرۆشتنی ماددەی هۆشبەر و کاڵای قەدەغە", "فرۆشتنی ماددەی هۆشبەر و چەک لە سناپچات قەدەغەیە و هەژمارەکە دادەخرێت."], ["قسەی ڕق", "سووکایەتی بە نەتەوە و ئایین و گرووپەکان قەدەغەیە."], ["تووندوتیژی", "هاندان و پیشاندانی تووندوتیژی قەدەغەیە."], ["تایبەتمەندی", "بڵاوکردنەوەی وێنە و زانیاری کەسانی تر بەبێ ڕەزامەندییان قەدەغەیە."], ["تەمەن ١٣+", "دەبێت تەمەنت لانیکەم ١٣ ساڵ بێت."]], "Facebook": [["ڕەسەنایەتی و خۆنواندن بە کەسی تر", "هەژماری ساختە و خۆنواندن بە کەسی تر دادەخرێت؛ ناوی ڕاستەقینەی خۆت بەکاربهێنە."], ["قسەی ڕق", "سووکایەتی بە نەتەوە، ئایین یان گرووپێک دەسڕدرێتەوە و هەژمارەکە سنووردار دەکرێت."], ["هەراسانکردن", "هەڕەشە و سووکایەتی بە کەسێک قەدەغەیە."], ["تووندوتیژی و هاندان", "هاندانی تووندوتیژی و هێرش قەدەغەیە و دەبێتە هۆی داخستن."], ["ڕووتی", "ڕووتی و ناوەڕۆکی سێکسی دەسڕدرێتەوە."], ["سپام و دەستکەوتی ساختە", "پۆستی دووبارە، کڕینی لایک و فۆڵۆوەر — پەیج و هەژمارەکە سنووردار دەکرێت."], ["فێڵ و ساختەکاری", "فرۆشتنی ساختە و بەڵێنی درۆی پارە دەبێتە هۆی داخستن."], ["مافی لەبەرگرتنەوە و نیشانەی بازرگانی", "بەکارهێنانی ناوەڕۆک و لۆگۆی کەسانی تر بەبێ مۆڵەت دەبێتە هۆی لابردن و داخستن."], ["کاڵای ڕێکخراو", "فرۆشتنی ماددەی هۆشبەر و چەک قەدەغەیە."], ["تایبەتمەندی", "بڵاوکردنەوەی زانیاری تایبەتی کەسانی تر بەبێ ڕەزامەندییان قەدەغەیە."], ["دروستی هەژمار", "هەژماری ساختە، بۆت و فرۆشتنی هەژمار قەدەغەیە."]]}});
+Object.assign(T.ar,{"navRules": "قواعد المنصات", "rulesSub": "لكل منصة قواعدها الخاصة — اعرف ما الذي يغلق حسابك أو يقيّده.", "rulesCount": "قاعدة", "rulePlats": {"Instagram": [["الأصالة وانتحال الشخصية", "انتحال شخصية شخص أو علامة تجارية يؤدي إلى إغلاق الحساب. استخدم اسمك وصورتك."], ["السبام والتفاعل المزيف", "شراء المتابعين والإعجاب، الرسائل المتكررة، أو البوتات — يقيّد الحساب أو يغلقه."], ["الاحتيال والخداع", "بيع منتجات مزيفة، وعود كاذبة بالمال، أو سرقة بيانات الناس — إغلاق مباشر."], ["حقوق النشر والعلامات التجارية", "نشر موسيقى أو فيديو أو شعار الآخرين دون إذن يؤدي إلى الحذف ثم إغلاق الحساب."], ["خطاب الكراهية والتنمر", "إهانة قومية أو دين أو شخص، والتهديد — يُحذف المنشور ويعرّض الحساب للخطر."], ["العنف والمحتوى الخطير", "التحريض على العنف أو عرض القتل أو إيذاء الحيوانات ممنوع."], ["العري والمحتوى الجنسي", "يُحذف العري والمحتوى الجنسي؛ وتكراره يغلق الحساب."], ["إيذاء النفس", "التشجيع على الانتحار أو إيذاء النفس ممنوع ويغلق الحساب."], ["السلع المنظمة", "بيع المخدرات والأسلحة والأدوية دون وصفة ممنوع."], ["خصوصية الآخرين", "نشر أرقام أو عناوين أو صور خاصة للآخرين دون موافقتهم ممنوع."], ["سلامة الحساب", "بيع وشراء الحسابات، الأتمتة والبوتات، أو دخول حسابات الآخرين — كلها تؤدي إلى الإغلاق."], ["العمر 13+", "يجب أن يكون عمرك 13 سنة على الأقل؛ حسابات الأطفال دون ذلك تُحذف."]], "TikTok": [["الأفعال والتحديات الخطيرة", "التحديات والأفعال الخطيرة التي تؤذي الناس ممنوعة ويُزال الفيديو."], ["الكراهية والتنمر", "الإهانة والتهديد ضد شخص أو مجموعة يؤدي إلى الإزالة والحظر."], ["المحتوى الجنسي والعري", "العري والمحتوى الجنسي ممنوع، خاصة في البث المباشر."], ["سلامة القاصرين", "أي محتوى يعرّض طفلاً للخطر يُزال فوراً ويُحظر الحساب."], ["إيذاء النفس", "التشجيع على الانتحار أو إيذاء النفس ممنوع."], ["العنف والمشاهد الدموية", "عرض العنف الحقيقي والمشاهد الدموية يقيَّد أو يُزال."], ["السلع المنظمة", "بيع المخدرات والأسلحة والسلع المحظورة ممنوع."], ["السبام والتفاعل المزيف", "شراء المتابعين والإعجاب والمشاهدات، أو إعادة نشر نفس الفيديو — يخرج الحساب من For You."], ["حقوق النشر والموسيقى", "استخدام فيديو وموسيقى الآخرين دون إذن يؤدي إلى الكتم أو الإزالة."], ["المعلومات المضللة", "نشر أخبار كاذبة خطيرة يؤدي إلى تقييد الحساب."], ["انتحال الشخصية", "انتحال شخصية شخص آخر يؤدي إلى حظر الحساب."], ["سلامة الحساب", "المتابعون المشترون والبوتات والحسابات المزيفة ممنوعة."], ["العمر 13+", "يجب أن يكون عمرك 13 سنة على الأقل."]], "Snapchat": [["محتوى جنسي مع قاصرين", "تسامح صفر — يُغلق الحساب فوراً ويُبلَّغ للسلطات."], ["المضايقة والتنمر", "التهديد والإهانة للآخرين يؤدي إلى إغلاق الحساب."], ["انتحال الشخصية", "انتحال شخصية شخص آخر يغلق حسابك."], ["السبام والاحتيال", "رسائل السبام وروابط الاحتيال والبيع المزيف ممنوعة."], ["بيع المخدرات والسلع المحظورة", "بيع المخدرات والأسلحة على سناب شات ممنوع ويغلق الحساب."], ["خطاب الكراهية", "إهانة القوميات والأديان والمجموعات ممنوعة."], ["العنف", "التحريض على العنف وعرضه ممنوع."], ["الخصوصية", "نشر صور ومعلومات الآخرين دون موافقتهم ممنوع."], ["العمر 13+", "يجب أن يكون عمرك 13 سنة على الأقل."]], "Facebook": [["الأصالة وانتحال الشخصية", "الحسابات المزيفة وانتحال الشخصية تُغلق؛ استخدم اسمك الحقيقي."], ["خطاب الكراهية", "إهانة قومية أو دين أو مجموعة تُحذف وتقيّد الحساب."], ["التنمر", "التهديد والإهانة ضد شخص ممنوعة."], ["العنف والتحريض", "التحريض على العنف والهجمات ممنوع ويؤدي إلى الإغلاق."], ["العري", "يُحذف العري والمحتوى الجنسي."], ["السبام والتفاعل المزيف", "المنشورات المتكررة وشراء الإعجاب والمتابعين — يقيّد الصفحة والحساب."], ["الاحتيال والخداع", "البيع المزيف ووعود المال الكاذبة تؤدي إلى الإغلاق."], ["حقوق النشر والعلامات التجارية", "استخدام محتوى وشعارات الآخرين دون إذن يؤدي إلى الإزالة والإغلاق."], ["السلع المنظمة", "بيع المخدرات والأسلحة ممنوع."], ["الخصوصية", "نشر المعلومات الخاصة للآخرين دون موافقتهم ممنوع."], ["سلامة الحساب", "الحسابات المزيفة والبوتات وبيع الحسابات ممنوعة."]]}});
+Object.assign(T.en,{"navRules": "Platform rules", "rulesSub": "Each platform has its own rules — know what gets your account banned or restricted.", "rulesCount": "rules", "rulePlats": {"Instagram": [["Authenticity & impersonation", "Pretending to be another person or brand gets the account disabled. Use your own name and photo."], ["Spam & fake engagement", "Buying followers and likes, mass repeated messages, or bots — the account gets restricted or disabled."], ["Fraud & scams", "Selling fake goods, false money promises, or stealing people's data means a direct disable."], ["Copyright & trademark", "Posting other people's music, video or logos without permission leads to removals and finally a disabled account."], ["Hate speech & bullying", "Insulting a nationality, religion or person, and threats — the post is removed and the account is at risk."], ["Violence & dangerous content", "Encouraging violence, showing killing or animal abuse is banned."], ["Nudity & sexual content", "Nudity and sexual content is removed; repeating it disables the account."], ["Self-harm", "Encouraging or showing suicide and self-harm is banned and disables the account."], ["Regulated goods", "Selling drugs, weapons and prescription medicine without a prescription is banned."], ["Other people's privacy", "Publishing other people's numbers, addresses or private photos without consent is banned."], ["Account integrity", "Buying and selling accounts, automation and bots, or logging into other people's accounts — all lead to a disable."], ["Age 13+", "You must be at least 13; accounts of younger children are deleted."]], "TikTok": [["Dangerous acts & challenges", "Dangerous challenges and acts that hurt people are banned and the video is removed."], ["Hate & bullying", "Insults and threats against a person or group lead to removal and a ban."], ["Sexual content & nudity", "Nudity and sexual content is banned, especially on LIVE."], ["Minors' safety", "Any content that puts a child at risk is removed immediately and the account is banned."], ["Self-harm", "Encouraging suicide or self-harm is banned."], ["Violent & graphic content", "Showing real violence and graphic scenes is restricted or removed."], ["Regulated goods", "Selling drugs, weapons and prohibited goods is banned."], ["Spam & fake engagement", "Buying followers, likes and views, or reposting the same video — the account drops out of For You."], ["Copyright & music", "Using other people's video and music without permission leads to muting or removal."], ["Misinformation", "Spreading dangerous false news restricts the account."], ["Impersonation", "Pretending to be someone else gets the account banned."], ["Account integrity", "Bought followers, bots and fake accounts are banned."], ["Age 13+", "You must be at least 13."]], "Snapchat": [["Sexual content with minors", "Zero tolerance — the account is closed immediately and reported to authorities."], ["Harassment & bullying", "Threats and insults against other people close the account."], ["Impersonation", "Pretending to be someone else closes your account."], ["Spam & scams", "Spam messages, scam links and fake selling are banned."], ["Drugs & prohibited goods sales", "Selling drugs and weapons on Snapchat is banned and closes the account."], ["Hate speech", "Insulting nationalities, religions and groups is banned."], ["Violence", "Encouraging and showing violence is banned."], ["Privacy", "Posting other people's photos and information without consent is banned."], ["Age 13+", "You must be at least 13."]], "Facebook": [["Authenticity & impersonation", "Fake accounts and impersonation are disabled; use your real name."], ["Hate speech", "Insulting a nationality, religion or group is removed and restricts the account."], ["Bullying", "Threats and insults against a person are banned."], ["Violence & incitement", "Encouraging violence and attacks is banned and leads to a disable."], ["Nudity", "Nudity and sexual content is removed."], ["Spam & fake engagement", "Repeated posts, buying likes and followers — the Page and account get restricted."], ["Fraud & scams", "Fake selling and false money promises lead to a disable."], ["Copyright & trademark", "Using other people's content and logos without permission leads to removal and a disable."], ["Regulated goods", "Selling drugs and weapons is banned."], ["Privacy", "Publishing other people's private information without consent is banned."], ["Account integrity", "Fake accounts, bots and selling accounts are banned."]]}});
+
 var cur = "ku", picked = null;
 function el(id){return document.getElementById(id)}
 function render(){
@@ -1014,8 +1103,9 @@ function render(){
     return '<div class="step"><span class="n">'+(i+1)+'</span><div><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div></div>';
   }).join("");
   el("faqList").innerHTML = t.faq.map(function(f){
-    return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>";
+    return "<details><summary>"+f[0]+"</summary><div class=\"acc\"><p>"+f[1]+"</p></div></details>";
   }).join("");
+  renderRules(t);
   function cards(id, arr){ el(id).innerHTML = arr.map(function(c){
     return '<div class="gcard"><span class="tag">'+c[0].split(" ")[0]+'</span><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';
   }).join(""); }
@@ -1244,11 +1334,67 @@ render();
     c.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
     c.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
   });
-  // FAQ accordion: one open at a time
-  document.querySelectorAll("#faqList").forEach(function(list){
-    list.addEventListener("toggle",function(e){
-      if(e.target.open) list.querySelectorAll("details[open]").forEach(function(d){ if(d!==e.target) d.open=false; });
-    },true);
+  // smooth accordions (FAQ + platform rules): animated height, one open at a time per list
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animAcc(acc, open, done){
+    if(!acc){ if(done) done(); return; }
+    if(reduced || !acc.animate){ acc.style.height = open ? "" : "0"; if(done) done(); return; }
+    var start = acc.offsetHeight;
+    acc.style.height = "auto";
+    var end = open ? acc.scrollHeight : 0;
+    acc.style.height = start + "px";
+    void acc.offsetHeight;
+    var a = acc.animate(
+      [{height:start+"px",opacity:open?0.2:1},{height:end+"px",opacity:open?1:0.2}],
+      {duration:500, easing:"cubic-bezier(.22,1,.36,1)"});
+    a.onfinish = a.oncancel = function(){ acc.style.height = open ? "" : "0"; if(done) done(); };
+  }
+  function closeDetails(d){
+    if(!d.open || d.dataset.closing) return;
+    d.dataset.closing = "1";
+    animAcc(d.querySelector(".acc"), false, function(){ d.open = false; delete d.dataset.closing; });
+  }
+  document.addEventListener("click", function(e){
+    var sum = e.target.closest("#faqList summary, .rlist summary");
+    if(sum){
+      e.preventDefault();
+      var d = sum.parentElement;
+      if(d.open){ closeDetails(d); return; }
+      var list = d.closest("#faqList, .rlist");
+      if(list) list.querySelectorAll("details[open]").forEach(function(o){ if(o!==d) closeDetails(o); });
+      d.open = true;
+      var acc = d.querySelector(".acc");
+      if(acc) acc.style.height = "0";
+      animAcc(acc, true);
+      return;
+    }
+    var head = e.target.closest(".rhead");
+    if(head){
+      var g = head.parentElement, plat = g.getAttribute("data-rplat");
+      var willOpen = !g.classList.contains("open");
+      document.querySelectorAll(".rgroup.open").forEach(function(o){
+        if(o!==g){ o.classList.remove("open");
+          o.querySelector(".rhead").setAttribute("aria-expanded","false");
+          animAcc(o.querySelector(":scope > .acc"), false); }
+      });
+      g.classList.toggle("open", willOpen);
+      head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if(typeof openRulePlat !== "undefined") openRulePlat = willOpen ? plat : null;
+      animAcc(g.querySelector(":scope > .acc"), willOpen);
+      return;
+    }
+    var link = e.target.closest("[data-open-rules]");
+    if(link){
+      e.preventDefault();
+      document.querySelectorAll(".navitem.open").forEach(function(n){ n.classList.remove("open"); });
+      setMenu(true);
+      var plat2 = link.getAttribute("data-open-rules");
+      setTimeout(function(){
+        var target = plat2 ? menu.querySelector('.rgroup[data-rplat="'+plat2+'"]') : document.getElementById("rules");
+        if(plat2 && target && !target.classList.contains("open")) target.querySelector(".rhead").click();
+        if(target) target.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+      }, reduced ? 0 : 120);
+    }
   });
   // sidebar scrollspy (tab-like active state)
   var links=[].slice.call(document.querySelectorAll(".side a"));
