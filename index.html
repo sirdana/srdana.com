@@ -1381,6 +1381,40 @@
   .intro-enter{background:linear-gradient(180deg,#262019,#12100d);border-color:rgba(217,185,106,.55);box-shadow:0 22px 44px rgba(0,0,0,.5), 0 0 34px rgba(201,164,92,.20), inset 0 1px 0 rgba(255,255,255,.16)}
   .intro-enter:hover{box-shadow:0 28px 52px rgba(0,0,0,.55), 0 0 44px rgba(201,164,92,.30), inset 0 1px 0 rgba(255,255,255,.16)}
 </style>
+<style id="dropbox-style">
+  /* Dropbox style reference applied 2026-12-11 at Dana's request:
+     warm cream paper, warm ink, one electric blue, flat hairline surfaces */
+  :root{
+    --bg:#f7f5f2;
+    --paper:#ffffff;
+    --paper-2:#eee9e2;
+    --ink:#1e1919;
+    --ink-2:#1e1919;
+    --muted:#716b61;
+    --muted-2:#716b61;
+    --line:#eee9e2;
+    --line-soft:#eee9e2;
+    --bronze:#0061fe;
+    --bronze-2:#0061fe;
+    --bronze-soft:rgba(0,97,254,.08);
+    --blush:#eee9e2;
+    --blush-2:#f7f5f2;
+    --sage:#eee9e2;
+    --radius:12px;
+    --shadow:none;
+    --shadow-soft:none;
+    --d-s1:none;--d-s2:none;--d-s3:none;--d-s4:none;--d-lift:none;
+    --d-edge:inset 0 0 0 1px #eee9e2;
+  }
+  body{background:#f7f5f2;color:#1e1919}
+  ::selection{background:#0061fe;color:#fff}
+  .ambient{background:linear-gradient(180deg,#f7f5f2 0%,#f7f5f2 100%)}
+  .ambient::before,.ambient::after{display:none}
+  .aurora i{mix-blend-mode:normal;opacity:.5}
+  h1,h2,h3{font-weight:500;letter-spacing:-.01em}
+  button,.btn,a.btn{border-radius:16px}
+  .card,section .card{border-radius:8px;box-shadow:none;border:1px solid #eee9e2}
+</style>
 </head>
 <body class="intro-locked">
 <!-- INTRO GATE — beautiful opening screen; music starts on Enter -->
