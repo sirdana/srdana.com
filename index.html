@@ -224,6 +224,89 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){nav.main{display:none}.burger{display:flex}.b3,.steps{grid-template-columns:1fr}.b2,.helpgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.mockbody{grid-template-columns:1fr}.side{display:none}.hero{padding-top:80px}section.feat{padding-top:76px}}
 @media(max-width:560px){.hright .langs{display:none}.head-cta{display:none}.frow,.chan-row{grid-template-columns:1fr}.mainpane{padding:22px 18px}.formcard{padding:24px 18px}.fgrid{grid-template-columns:1fr}}
+
+/* ===== case form: beautified ===== */
+.formcard{position:relative;max-width:700px;border-radius:24px;padding:38px 36px 32px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 40%,rgba(94,106,210,.05)),rgba(13,14,17,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid transparent;background-clip:padding-box;box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 90px rgba(94,106,210,.16),inset 0 1px 0 rgba(255,255,255,.1)}
+.formcard::before{content:"";position:absolute;inset:0;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(130,143,255,.75),rgba(168,85,247,.35) 38%,rgba(255,255,255,.08) 62%,rgba(94,106,210,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.formcard::after{content:"";position:absolute;inset:-40px -20px auto;height:180px;background:radial-gradient(420px 150px at 50% 0,rgba(130,143,255,.22),transparent 70%);pointer-events:none;z-index:-1}
+.formcard label{font-size:13.5px;font-weight:600;color:var(--body);margin:24px 0 10px;letter-spacing:.01em;transition:color .2s}
+.formcard .field:focus-within>label{color:var(--indigo2)}
+.formcard label .req{color:#ff7a93;font-weight:700;margin-inline-start:3px}
+.step-lab{display:flex;align-items:center;gap:10px;margin:30px 0 4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.step-lab:first-child{margin-top:0}
+.step-lab .sn{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),#a855f7);color:#fff;font-size:11px;letter-spacing:0;box-shadow:0 4px 14px rgba(94,106,210,.5)}
+.step-lab::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+html[dir=rtl] .step-lab::after{background:linear-gradient(-90deg,var(--line2),transparent)}
+/* platform tabs */
+.plat-opts{gap:12px;margin-bottom:2px}
+.plat-opts .plat{position:relative;flex-direction:column;gap:9px;padding:20px 8px 16px;border-radius:18px;font-size:14.5px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,box-shadow .25s}
+.plat-opts .plat .picon{width:34px;height:34px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.plat-opts .plat:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);color:var(--ink)}
+.plat-opts .plat:hover .picon{transform:scale(1.12)}
+.plat-opts .plat:active{transform:translateY(-1px) scale(.98)}
+.plat-opts .plat .pcheck{position:absolute;top:9px;inset-inline-end:9px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),#a855f7);color:#fff;opacity:0;transform:scale(.4);transition:.28s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 12px rgba(94,106,210,.55)}
+.plat-opts .plat .pcheck svg{width:11px;height:11px}
+.plat-opts .plat.on{color:#fff}
+.plat-opts .plat.on .pcheck{opacity:1;transform:scale(1)}
+.plat-opts .plat[data-plat=Instagram].on{background:linear-gradient(150deg,rgba(253,218,117,.16),rgba(214,41,118,.2) 55%,rgba(150,47,191,.22));border-color:rgba(214,41,118,.65);box-shadow:0 14px 38px rgba(214,41,118,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.plat-opts .plat[data-plat=TikTok].on{background:linear-gradient(150deg,rgba(37,244,238,.14),rgba(255,255,255,.05) 50%,rgba(254,44,85,.18));border-color:rgba(37,244,238,.55);box-shadow:0 14px 38px rgba(254,44,85,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.plat-opts .plat[data-plat=Snapchat].on{background:linear-gradient(150deg,rgba(255,252,0,.17),rgba(255,214,0,.08));border-color:rgba(255,252,0,.6);box-shadow:0 14px 38px rgba(255,220,0,.2),inset 0 1px 0 rgba(255,255,255,.14)}
+.plat-opts .plat[data-plat=Facebook].on{background:linear-gradient(150deg,rgba(24,119,242,.24),rgba(24,119,242,.08));border-color:rgba(24,119,242,.7);box-shadow:0 14px 38px rgba(24,119,242,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.plat-head{margin-top:18px;border-radius:16px;padding:18px 22px;background:linear-gradient(135deg,rgba(94,106,210,.14),rgba(168,85,247,.07));border-color:rgba(130,143,255,.3)}
+/* fields with icons */
+.fwrap{position:relative}
+.fwrap .fic{position:absolute;top:50%;inset-inline-start:15px;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;transition:color .2s;z-index:1}
+.fwrap.ta .fic{top:17px;transform:none}
+.fwrap:focus-within .fic{color:var(--indigo2)}
+.formcard input[type=text],.formcard select,.formcard textarea{background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:14px;padding:15px 16px 15px 46px;font-size:15px;transition:border-color .2s,box-shadow .2s,background .2s}
+html[dir=rtl] .formcard input[type=text],html[dir=rtl] .formcard select,html[dir=rtl] .formcard textarea{padding:15px 46px 15px 16px}
+.formcard input[type=text]:hover,.formcard select:hover,.formcard textarea:hover{border-color:rgba(255,255,255,.26)}
+.formcard input[type=text]:focus,.formcard select:focus,.formcard textarea:focus{border-color:var(--indigo);background:rgba(94,106,210,.07);box-shadow:0 0 0 4px rgba(94,106,210,.2),0 10px 30px rgba(94,106,210,.14)}
+.formcard input::placeholder,.formcard textarea::placeholder{color:rgba(138,143,152,.65)}
+.formcard input:not(:placeholder-shown),.formcard textarea:not(:placeholder-shown){background:rgba(255,255,255,.055);border-color:rgba(130,143,255,.4)}
+.formcard .handle-wrap{border-radius:14px;padding-inline-start:15px;background:rgba(255,255,255,.035);transition:border-color .2s,box-shadow .2s,background .2s}
+.formcard .handle-wrap .at{color:var(--indigo2);font-weight:700;font-size:16px}
+.formcard .handle-wrap input{padding:15px 10px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.formcard .handle-wrap:focus-within{border-color:var(--indigo);background:rgba(94,106,210,.07);box-shadow:0 0 0 4px rgba(94,106,210,.2)}
+.formcard select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline-end:44px}
+html[dir=rtl] .formcard select{padding-inline-end:44px}
+.fwrap .chev{position:absolute;top:50%;inset-inline-end:15px;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+.formcard textarea{resize:vertical;min-height:118px;line-height:1.7}
+.field.err input,.field.err .handle-wrap{border-color:#e5534b!important;box-shadow:0 0 0 4px rgba(229,83,75,.18)!important}
+@keyframes fshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.field.shake{animation:fshake .45s cubic-bezier(.36,.07,.19,.97)}
+/* upload zone */
+.dropzone{flex-direction:column;gap:6px;border:1.5px dashed rgba(130,143,255,.45);border-radius:18px;padding:30px 20px 26px;background:radial-gradient(300px 130px at 50% 0,rgba(94,106,210,.12),transparent 70%),rgba(255,255,255,.02);position:relative;overflow:hidden;transition:border-color .25s,background .25s,transform .25s}
+.dropzone::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(130,143,255,.14) 50%,transparent 70%);transform:translateX(-110%);transition:transform .8s ease;pointer-events:none}
+.dropzone:hover::before,.dropzone.drag::before{transform:translateX(110%)}
+.dropzone:hover,.dropzone.drag{border-color:var(--indigo2);color:var(--ink);background:radial-gradient(320px 150px at 50% 0,rgba(94,106,210,.2),transparent 70%),rgba(94,106,210,.06);transform:translateY(-2px)}
+.dropzone:focus-visible{outline:none;border-color:var(--indigo2);box-shadow:0 0 0 4px rgba(94,106,210,.25)}
+.dz-orb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(168,85,247,.5),rgba(94,106,210,.35) 60%,rgba(94,106,210,.12));border:1px solid rgba(130,143,255,.55);box-shadow:0 12px 34px rgba(94,106,210,.4),inset 0 1px 0 rgba(255,255,255,.3);color:#fff;margin-bottom:6px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.dropzone:hover .dz-orb,.dropzone.drag .dz-orb{transform:translateY(-4px) scale(1.07)}
+.dz-orb svg{width:28px;height:28px}
+.dropzone .dz-hint{max-width:420px;line-height:1.7;font-size:14px}
+.shot-prev{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,rgba(94,106,210,.12),rgba(255,255,255,.03));border-color:rgba(130,143,255,.4);gap:16px}
+.sp-thumb{position:relative;flex:none}
+.shot-prev img{width:72px;height:72px;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.sp-x{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#1c1d20;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:.18s;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.sp-x:hover{background:#e5534b;transform:scale(1.12) rotate(90deg)}
+.sp-x svg{width:11px;height:11px}
+.sp-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.shot-prev .sp-name{flex:none;max-width:100%}
+.sp-chip{font-size:11.5px;color:var(--indigo2);background:rgba(94,106,210,.16);border:1px solid rgba(130,143,255,.35);border-radius:99px;padding:3px 10px;direction:ltr}
+.shot-prev .sp-rm{flex:none}
+/* submit buttons */
+.chan-row{gap:14px;margin-top:10px}
+.chan-row .btn,.formcard .btn.copy{padding:16px 18px;font-size:15.5px;border-radius:15px;font-weight:650;gap:10px;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s}
+.chan-row .btn svg,.formcard .btn.copy svg{width:21px;height:21px;flex:none}
+.formcard .btn.wa{background:linear-gradient(135deg,#2ee06f,#16a34a);border:0;box-shadow:0 14px 36px rgba(34,193,94,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.formcard .btn.wa:hover{filter:brightness(1.08);transform:translateY(-3px);box-shadow:0 20px 44px rgba(34,193,94,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.formcard .btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 14px 36px rgba(220,39,103,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.formcard .btn.ig:hover{filter:brightness(1.1);transform:translateY(-3px);box-shadow:0 20px 44px rgba(220,39,103,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.formcard .btn.copy{background:rgba(255,255,255,.045);border:1px solid var(--line2);color:var(--body)}
+.formcard .btn.copy:hover{background:rgba(255,255,255,.09);color:var(--ink);transform:translateY(-2px)}
+.chan-row .btn:active,.formcard .btn.copy:active{transform:translateY(0) scale(.985)}
+@media(max-width:560px){.formcard{padding:28px 20px 24px;border-radius:20px}.plat-opts .plat{padding:17px 6px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.mock{transform:none}}
 </style>
 </head>
@@ -293,40 +376,39 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
   </div>
   <div class="formcard">
     <form id="caseForm">
-      <label data-k="fPlatform"></label>
+      <div class="step-lab"><span class="sn">1</span><span data-k="fPlatform"></span></div>
       <div class="opts plat-opts" id="platOpts" role="radiogroup">
-        <button type="button" class="opt plat on" data-plat="Instagram" aria-pressed="true"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradTab" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg>Instagram</button>
-        <button type="button" class="opt plat" data-plat="TikTok" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#25f4ee" transform="translate(-.8 .5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fe2c55" transform="translate(.8 -.5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fff"/></svg>TikTok</button>
-        <button type="button" class="opt plat" data-plat="Snapchat" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5" fill="#fffc00"/><path d="M12 4.2c2.5 0 4.1 1.9 4.1 4.4 0 .8.1 1.7.3 2.5.1.6.6 1 1.2 1.2.5.1.6.8.2 1.1-.4.3-1 .5-1.3.9-.2.2-.2.6-.1.9.1.5-.3.8-.8.8-.7 0-1.2-.3-1.9-.3-.7 0-1.2.6-1.7.6s-1-.6-1.7-.6c-.7 0-1.2.3-1.9.3-.5 0-.9-.3-.8-.8.1-.3.1-.7-.1-.9-.3-.4-.9-.6-1.3-.9-.4-.3-.3-1 .2-1.1.6-.2 1.1-.6 1.2-1.2.2-.8.3-1.7.3-2.5 0-2.5 1.6-4.4 4.1-4.4z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg>Snapchat</button>
-        <button type="button" class="opt plat" data-plat="Facebook" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.6 21.2v-7.1h2.4l.4-2.9h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.6-.1-1.3-.2-2.1-.2-2.2 0-3.6 1.3-3.6 3.7v2.4H8.3v2.9h2.5v7.1a10 10 0 0 0 2.8 0z" fill="#fff"/></svg>Facebook</button>
+        <button type="button" class="opt plat on" data-plat="Instagram" aria-pressed="true"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGradTab" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#igGradTab)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#d62976"/></svg><span class="pname">Instagram</span><span class="pcheck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></button>
+        <button type="button" class="opt plat" data-plat="TikTok" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#25f4ee" transform="translate(-.8 .5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fe2c55" transform="translate(.8 -.5)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.8 5.8A5.7 5.7 0 1 1 10.8 9c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.7V3h2.9z" fill="#fff"/></svg><span class="pname">TikTok</span><span class="pcheck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></button>
+        <button type="button" class="opt plat" data-plat="Snapchat" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5" fill="#fffc00"/><path d="M12 4.2c2.5 0 4.1 1.9 4.1 4.4 0 .8.1 1.7.3 2.5.1.6.6 1 1.2 1.2.5.1.6.8.2 1.1-.4.3-1 .5-1.3.9-.2.2-.2.6-.1.9.1.5-.3.8-.8.8-.7 0-1.2-.3-1.9-.3-.7 0-1.2.6-1.7.6s-1-.6-1.7-.6c-.7 0-1.2.3-1.9.3-.5 0-.9-.3-.8-.8.1-.3.1-.7-.1-.9-.3-.4-.9-.6-1.3-.9-.4-.3-.3-1 .2-1.1.6-.2 1.1-.6 1.2-1.2.2-.8.3-1.7.3-2.5 0-2.5 1.6-4.4 4.1-4.4z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/></svg><span class="pname">Snapchat</span><span class="pcheck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></button>
+        <button type="button" class="opt plat" data-plat="Facebook" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.6 21.2v-7.1h2.4l.4-2.9h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.6-.1-1.3-.2-2.1-.2-2.2 0-3.6 1.3-3.6 3.7v2.4H8.3v2.9h2.5v7.1a10 10 0 0 0 2.8 0z" fill="#fff"/></svg><span class="pname">Facebook</span><span class="pcheck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></button>
       </div>
       <div class="plat-head"><h3 id="platTitle"></h3><p id="platSub"></p></div>
       <div class="frow">
-        <div><label for="cName" data-k="fName"></label><input id="cName" type="text" autocomplete="name" required /></div>
-        <div><label for="cHandle" data-k="qHandle"></label><div class="handle-wrap"><span>@</span><input id="cHandle" type="text" autocomplete="off" required /></div></div>
+        <div class="field"><label for="cName"><span data-k="fName"></span><span class="req">*</span></label><div class="fwrap"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg><input id="cName" type="text" autocomplete="name" placeholder=" " required /></div></div>
+        <div class="field"><label for="cHandle"><span data-k="qHandle"></span><span class="req">*</span></label><div class="handle-wrap"><span class="at">@</span><input id="cHandle" type="text" autocomplete="off" placeholder=" " required /></div></div>
       </div>
       <div class="frow">
-        <div><label for="cSit" data-k="qWhat"></label><select id="cSit"></select></div>
-        <div><label for="cContact" data-k="fContact"></label><input id="cContact" type="text" autocomplete="email" data-kph="contactPh" required /></div>
+        <div class="field"><label for="cSit" data-k="qWhat"></label><div class="fwrap"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg><select id="cSit"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></div></div>
+        <div class="field"><label for="cContact"><span data-k="fContact"></span><span class="req">*</span></label><div class="fwrap"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input id="cContact" type="text" autocomplete="email" data-kph="contactPh" required /></div></div>
       </div>
-      <label for="cMsg" data-k="fMsg"></label>
-      <textarea id="cMsg" rows="4" data-kph="msgPh"></textarea>
+      <div class="field"><label for="cMsg" data-k="fMsg"></label><div class="fwrap ta"><svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><textarea id="cMsg" rows="4" data-kph="msgPh"></textarea></div></div>
       <label for="cShot" data-k="fShot"></label>
       <div class="dropzone" id="dropZone" role="button" tabindex="0">
-        <span class="dz-ic">🖼</span><span data-k="shotHint"></span>
+        <span class="dz-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-4.8-4.8a1.6 1.6 0 0 0-2.3 0L6 19"/><path d="M12 2.8v3M10.4 4.4L12 2.8l1.6 1.6"/></svg></span><span class="dz-hint" data-k="shotHint"></span>
       </div>
       <div class="shot-prev" id="shotPrev">
-        <img id="shotImg" alt="" />
-        <span class="sp-name" id="shotName"></span>
-        <button type="button" id="shotRemove" data-k="shotRemove"></button>
+        <span class="sp-thumb"><img id="shotImg" alt="" /><button type="button" class="sp-x" id="shotX" aria-label="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span>
+        <span class="sp-meta"><span class="sp-name" id="shotName"></span><span class="sp-chip" id="shotSize"></span></span>
+        <button type="button" class="sp-rm" id="shotRemove" data-k="shotRemove"></button>
       </div>
       <input id="cShot" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-      <p class="fine" style="margin:18px 0 10px" data-k="chanTitle"></p>
+      <div class="step-lab"><span class="sn">2</span><span data-k="chanTitle"></span></div>
       <div class="chan-row">
-        <button class="btn wa" type="button" id="waBtn" data-k="waBtn"></button>
-        <button class="btn ig" type="button" id="igBtn" data-k="igBtn"></button>
+        <button class="btn wa" type="button" id="waBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span data-k="waBtn"></span></button>
+        <button class="btn ig" type="button" id="igBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg><span data-k="igBtn"></span></button>
       </div>
-      <button class="btn copy" type="button" id="copyBtn" data-k="copyBtn"></button>
+      <button class="btn copy" type="button" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-k="copyBtn"></span></button>
       <p class="chan-note" id="chanNote"></p>
       <p class="fine" data-k="caseFine"></p>
     </form>
@@ -960,6 +1042,7 @@ function setShot(file){
   if(file){
     el("shotImg").src = URL.createObjectURL(file);
     el("shotName").textContent = file.name || "screenshot";
+    el("shotSize").textContent = (file.size/1024).toFixed(0) + " KB";
     el("shotPrev").style.display = "flex";
     el("dropZone").style.display = "none";
   } else {
@@ -971,6 +1054,7 @@ el("dropZone").onclick = function(){ el("cShot").click(); };
 el("dropZone").onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el("cShot").click(); } };
 el("cShot").onchange = function(){ setShot(el("cShot").files[0] || null); };
 el("shotRemove").onclick = function(){ setShot(null); };
+el("shotX").onclick = function(){ setShot(null); };
 ["dragover","dragleave","drop"].forEach(function(ev){
   el("dropZone").addEventListener(ev, function(e){
     e.preventDefault();
@@ -1013,18 +1097,31 @@ function shotLine(){
 }
 function withShot(btn, fn){
   if(!shotFile){ fn(""); return; }
-  var label = btn.textContent;
-  btn.disabled = true; btn.textContent = T[cur].uploading;
+  var lbl = btn.querySelector("[data-k]") || btn, label = lbl.textContent;
+  btn.disabled = true; lbl.textContent = T[cur].uploading;
   shotLine().then(function(line){
-    btn.disabled = false; btn.textContent = label;
+    btn.disabled = false; lbl.textContent = label;
     fn(line);
   });
 }
 function formOk(){
-  var f = el("caseForm");
+  var f = el("caseForm"), bad = null;
+  ["cName","cHandle","cContact"].forEach(function(id){
+    var inp = el(id), fld = inp.closest(".field"), empty = !inp.value.trim();
+    if(fld){ fld.classList.toggle("err", empty);
+      if(empty){ fld.classList.remove("shake"); void fld.offsetWidth; fld.classList.add("shake"); } }
+    if(empty && !bad) bad = inp;
+  });
+  if(bad){ bad.focus(); bad.scrollIntoView({behavior:"smooth", block:"center"}); return false; }
   if(!f.checkValidity()){ f.reportValidity(); return false; }
   return true;
 }
+["cName","cHandle","cContact"].forEach(function(id){
+  el(id).addEventListener("input", function(){
+    var fld = el(id).closest(".field");
+    if(fld && el(id).value.trim()) fld.classList.remove("err");
+  });
+});
 el("waBtn").onclick = function(){
   if(!formOk()) return;
   withShot(el("waBtn"), function(line){
