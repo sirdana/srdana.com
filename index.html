@@ -182,6 +182,13 @@ ul.check.warn li::before{content:"!";background:rgba(255,180,84,.14);border-colo
 .bigcta p.sub{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px;margin:20px auto 0}
 .formcard{max-width:680px;margin:52px auto 0;text-align:start;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
 .formcard label:first-child{margin-top:0}
+.plat-opts{margin-bottom:6px}
+.plat{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit}
+.plat .pdot{width:10px;height:10px;border-radius:50%;flex:none}
+.plat .pdot.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)}
+.plat .pdot.tt{background:linear-gradient(135deg,#25f4ee 50%,#fe2c55 50%)}
+.plat .pdot.sc{background:#fffc00}
+.plat .pdot.fb{background:#1877f2}
 .chan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .chan-row .btn,.formcard .btn.copy{padding:14px;font-size:15px;border-radius:11px}
 .formcard .btn.copy{width:100%;margin-top:12px}
@@ -404,6 +411,13 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
   </div>
   <div class="formcard">
     <form id="caseForm">
+      <label data-k="fPlatform"></label>
+      <div class="opts plat-opts" id="platOpts" role="radiogroup">
+        <button type="button" class="opt plat on" data-plat="Instagram" aria-pressed="true"><span class="pdot ig"></span>Instagram</button>
+        <button type="button" class="opt plat" data-plat="TikTok" aria-pressed="false"><span class="pdot tt"></span>TikTok</button>
+        <button type="button" class="opt plat" data-plat="Snapchat" aria-pressed="false"><span class="pdot sc"></span>Snapchat</button>
+        <button type="button" class="opt plat" data-plat="Facebook" aria-pressed="false"><span class="pdot fb"></span>Facebook</button>
+      </div>
       <div class="frow">
         <div><label for="cName" data-k="fName"></label><input id="cName" type="text" autocomplete="name" required /></div>
         <div><label for="cHandle" data-k="qHandle"></label><div class="handle-wrap"><span>@</span><input id="cHandle" type="text" autocomplete="off" required /></div></div>
@@ -687,6 +701,7 @@ Object.assign(T.ku,{
  prevCards:[
   ["فێڵی ئیمەیڵ (Phishing)","گەورەترین هۆکارە: ئیمەیڵی ساختە دەربارەی پێشێلکردنی مافی لەبەرگرتنەوە لە پۆستەکەت، یان پێشکەشکردنی نیشانەی پشتڕاستکردنەوە — هەردووکیان بۆ دزینی چوونە ژوورەوەکەتن. ئینستاگرام بە ئیمەیڵ پاسۆردت داوا ناکات."],
   ["دووبارە بەکارهێنانی پاسۆرد","ئەگەر هەمان پاسۆرد لە ئینستاگرام و سایتێکی تر بەکاربهێنیت کە دواتر دەشکێنرێت، هاکەرەکان ئەو زانیارییانە لەسەر هەموو شوێنێک تاقی دەکەنەوە. بۆ ئینستاگرام پاسۆردێکی تایبەت بەکاربهێنە."]],
+ fPlatform:"کێشەکەت لە کامەیانە؟", platLine:"پلاتفۆرم: ",
  chanTitle:"فۆرمەکە پڕ بکەرەوە، ئینجا هەڵبژێرە لە کوێوە بینێریت:",
  waBtn:"بینێرە بە واتسئاپ", igBtn:"بینێرە بە ئینستاگرام", copyBtn:"نامەکە کۆپی بکە",
  chanNote:"واتسئاپ بە نامە ئامادەکراوەکەوە دەکرێتەوە. ئینستاگرام نامە ئامادەکراو قبوڵ ناکات — سەرەتا «نامەکە کۆپی بکە» بگرە، ئینجا لە DM ـەکەدا پەیستی بکە.",
@@ -742,6 +757,7 @@ Object.assign(T.ar,{
  prevCards:[
   ["التصيّد بالبريد","السبب الأكبر: بريد مزيف عن مخالفة حقوق نشر في منشورك، أو عرض شارة توثيق — كلاهما لسرقة دخولك. إنستغرام لا تطلب كلمة مرورك بالبريد."],
   ["إعادة استخدام كلمة المرور","إذا استخدمت كلمة المرور نفسها في إنستغرام وموقع آخر يُخترق لاحقاً، يجرّب المخترقون تلك البيانات في كل مكان. استخدم كلمة مرور خاصة لإنستغرام."]],
+ fPlatform:"مشكلتك على أي منصة؟", platLine:"المنصة: ",
  chanTitle:"املأ النموذج، ثم اختر من أين ترسله:",
  waBtn:"أرسل عبر واتساب", igBtn:"أرسل عبر إنستغرام", copyBtn:"انسخ الرسالة",
  chanNote:"واتساب يفتح مع الرسالة جاهزة. إنستغرام لا يقبل رسالة جاهزة — اضغط «انسخ الرسالة» أولاً ثم الصقها في المحادثة.",
@@ -797,6 +813,7 @@ Object.assign(T.en,{
  prevCards:[
   ["Phishing emails","The biggest cause: fake emails claiming a copyright violation on your post, or offering a verification badge — both designed to steal your login. Instagram will not ask for your password by email."],
   ["Password reuse","If you use the same password on Instagram and a site that later gets breached, attackers run those details everywhere. Use a unique password for Instagram."]],
+ fPlatform:"Which platform is your problem on?", platLine:"Platform: ",
  chanTitle:"Fill in the form, then choose where to send it:",
  waBtn:"Send via WhatsApp", igBtn:"Send via Instagram", copyBtn:"Copy the message",
  chanNote:"WhatsApp opens with the message ready. Instagram cannot prefill a message — tap “Copy the message” first, then paste it into the DM.",
@@ -876,11 +893,23 @@ el("checkBtn").onclick = function(){
   r.style.display = "block";
   r.scrollIntoView({behavior:"smooth", block:"nearest"});
 };
+var platform = "Instagram";
+document.querySelectorAll("#platOpts .plat").forEach(function(b){
+  b.onclick = function(){
+    platform = b.getAttribute("data-plat");
+    document.querySelectorAll("#platOpts .plat").forEach(function(x){
+      var on = x===b;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  };
+});
 function composeMsg(extraLine){
   var t = T[cur];
   var lines = [t.msgIntro, "",
+    t.platLine+platform,
     t.fName+": "+el("cName").value.trim(),
-    "Instagram: @"+el("cHandle").value.trim().replace(/^@/,""),
+    t.qHandle+": @"+el("cHandle").value.trim().replace(/^@/,""),
     t.qWhat+" "+el("cSit").value,
     t.fContact+": "+el("cContact").value.trim(),
     "", el("cMsg").value.trim()];
