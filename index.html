@@ -186,6 +186,15 @@ ul.check.warn li::before{content:"!";background:rgba(255,180,84,.14);border-colo
 .chan-row .btn,.formcard .btn.copy{padding:14px;font-size:15px;border-radius:11px}
 .formcard .btn.copy{width:100%;margin-top:12px}
 .chan-note{color:var(--indigo2);font-size:13px;min-height:18px;margin:12px 0 0;text-align:center}
+.dropzone{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line2);border-radius:12px;padding:22px 16px;color:var(--muted);font-size:14px;text-align:center;cursor:pointer;transition:.18s;background:rgba(255,255,255,.02)}
+.dropzone:hover,.dropzone.drag{border-color:var(--indigo);color:var(--ink);background:var(--soft)}
+.dropzone .dz-ic{font-size:20px;color:var(--indigo2)}
+.shot-prev{display:none;align-items:center;gap:14px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.shot-prev img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.shot-prev .sp-name{flex:1;min-width:0;color:var(--body);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-prev button{flex:none;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.shot-prev button:hover{border-color:#e5534b;color:#ff8a80}
+.btn[disabled]{opacity:.6;pointer-events:none}
 /* footer */
 footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;background:rgba(255,255,255,.012)}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
@@ -405,6 +414,16 @@ footer{margin-top:130px;border-top:1px solid var(--line);padding:64px 0 0;backgr
       </div>
       <label for="cMsg" data-k="fMsg"></label>
       <textarea id="cMsg" rows="4" data-kph="msgPh"></textarea>
+      <label for="cShot" data-k="fShot"></label>
+      <div class="dropzone" id="dropZone" role="button" tabindex="0">
+        <span class="dz-ic">🖼</span><span data-k="shotHint"></span>
+      </div>
+      <div class="shot-prev" id="shotPrev">
+        <img id="shotImg" alt="" />
+        <span class="sp-name" id="shotName"></span>
+        <button type="button" id="shotRemove" data-k="shotRemove"></button>
+      </div>
+      <input id="cShot" type="file" accept="image/jpeg,image/png,image/webp" hidden />
       <p class="fine" style="margin:18px 0 10px" data-k="chanTitle"></p>
       <div class="chan-row">
         <button class="btn wa" type="button" id="waBtn" data-k="waBtn"></button>
@@ -672,6 +691,7 @@ Object.assign(T.ku,{
  waBtn:"بینێرە بە واتسئاپ", igBtn:"بینێرە بە ئینستاگرام", copyBtn:"نامەکە کۆپی بکە",
  chanNote:"واتسئاپ بە نامە ئامادەکراوەکەوە دەکرێتەوە. ئینستاگرام نامە ئامادەکراو قبوڵ ناکات — سەرەتا «نامەکە کۆپی بکە» بگرە، ئینجا لە DM ـەکەدا پەیستی بکە.",
  copied:"کۆپی کرا ✓ ئێستا لە نامەکەدا پەیستی بکە",
+ fShot:"سکرینی ژوورەوە بنێرە (بە ئارەزووی خۆت)", shotHint:"دەست لێ بدە بۆ هەڵبژاردنی سکرینێک لە گالەرییەکەت — وێنەی شاشەی چوونە ژوورەوە یان نامەی داخستنەکە", shotRemove:"لابردن", uploading:"سکرینەکە بار دەکرێت…", shotLine:"سکرینی ژوورەوە: ", shotFail:"سکرینەکەم هەیە — لە چاتەکەدا خۆم دەینێرم.",
  msgIntro:"سڵاو، داوای هەڵسەنگاندنی کەیس دەکەم لە srdana.com",
  faq:[
   ["ئایا هەژماری هاککراو دەگەڕێتەوە؟","زۆربەی جار بەڵێ، ئەگەر بە ڕێگا فەرمییەکەدا بچیت و ناسنامەکەت پشتڕاست بکەیتەوە. بەڵام Meta هیچ کاتێک دیاری ناکات و هیچ کەسێک ناتوانێت گەرەنتی بدات."],
@@ -726,6 +746,7 @@ Object.assign(T.ar,{
  waBtn:"أرسل عبر واتساب", igBtn:"أرسل عبر إنستغرام", copyBtn:"انسخ الرسالة",
  chanNote:"واتساب يفتح مع الرسالة جاهزة. إنستغرام لا يقبل رسالة جاهزة — اضغط «انسخ الرسالة» أولاً ثم الصقها في المحادثة.",
  copied:"تم النسخ ✓ الصقها الآن في الرسالة",
+ fShot:"أرسل لقطة شاشة من الداخل (اختياري)", shotHint:"اضغط لاختيار لقطة شاشة من معرضك — شاشة تسجيل الدخول أو رسالة التعطيل", shotRemove:"إزالة", uploading:"جارٍ رفع لقطة الشاشة…", shotLine:"لقطة الشاشة من الداخل: ", shotFail:"لدي لقطة شاشة — سأرسلها بنفسي في المحادثة.",
  msgIntro:"مرحباً، أطلب تقييم قضية من srdana.com",
  faq:[
   ["هل يمكن استرجاع حساب مخترق؟","في أغلب الأحيان نعم، إذا سلكت الطريق الرسمي وأكّدت هويتك. لكن Meta لا تحدد وقتاً ولا أحد يستطيع الضمان."],
@@ -780,6 +801,7 @@ Object.assign(T.en,{
  waBtn:"Send via WhatsApp", igBtn:"Send via Instagram", copyBtn:"Copy the message",
  chanNote:"WhatsApp opens with the message ready. Instagram cannot prefill a message — tap “Copy the message” first, then paste it into the DM.",
  copied:"Copied ✓ now paste it into the message",
+ fShot:"Send a screenshot of the inside (optional)", shotHint:"Tap to choose a screenshot from your gallery — the login screen or the disable message", shotRemove:"Remove", uploading:"Uploading screenshot…", shotLine:"Screenshot of the inside: ", shotFail:"I have a screenshot — I will attach it myself in the chat.",
  msgIntro:"Hello, I am requesting a case assessment from srdana.com",
  faq:[
   ["Can a hacked account be recovered?","Usually yes, if you follow the official route and confirm your identity. But Meta publishes no timeframe and nobody can guarantee it."],
@@ -854,14 +876,86 @@ el("checkBtn").onclick = function(){
   r.style.display = "block";
   r.scrollIntoView({behavior:"smooth", block:"nearest"});
 };
-function composeMsg(){
+function composeMsg(extraLine){
   var t = T[cur];
-  return [t.msgIntro, "",
+  var lines = [t.msgIntro, "",
     t.fName+": "+el("cName").value.trim(),
     "Instagram: @"+el("cHandle").value.trim().replace(/^@/,""),
     t.qWhat+" "+el("cSit").value,
     t.fContact+": "+el("cContact").value.trim(),
-    "", el("cMsg").value.trim()].join("\n");
+    "", el("cMsg").value.trim()];
+  if(extraLine) lines.push("", extraLine);
+  return lines.join("\n");
+}
+/* screenshot attachment: optional, downscaled in the browser, uploaded to
+   the Worker, link appended to the message */
+var shotFile = null, shotUrl = null;
+function setShot(file){
+  if(file && !/^image\/(jpeg|png|webp)$/.test(file.type)) file = null;
+  shotFile = file; shotUrl = null;
+  el("cShot").value = "";
+  if(file){
+    el("shotImg").src = URL.createObjectURL(file);
+    el("shotName").textContent = file.name || "screenshot";
+    el("shotPrev").style.display = "flex";
+    el("dropZone").style.display = "none";
+  } else {
+    el("shotPrev").style.display = "none";
+    el("dropZone").style.display = "flex";
+  }
+}
+el("dropZone").onclick = function(){ el("cShot").click(); };
+el("dropZone").onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el("cShot").click(); } };
+el("cShot").onchange = function(){ setShot(el("cShot").files[0] || null); };
+el("shotRemove").onclick = function(){ setShot(null); };
+["dragover","dragleave","drop"].forEach(function(ev){
+  el("dropZone").addEventListener(ev, function(e){
+    e.preventDefault();
+    el("dropZone").classList.toggle("drag", ev==="dragover");
+    if(ev==="drop" && e.dataTransfer.files.length) setShot(e.dataTransfer.files[0]);
+  });
+});
+function downscale(file){
+  return new Promise(function(resolve, reject){
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function(){
+      URL.revokeObjectURL(url);
+      var scale = Math.min(1, 1600/Math.max(img.width, img.height));
+      var c = document.createElement("canvas");
+      c.width = Math.round(img.width*scale); c.height = Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function(b){ b ? resolve(b) : reject(new Error("encode")); }, "image/jpeg", 0.85);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("decode")); };
+    img.src = url;
+  });
+}
+function shotLine(){
+  /* resolves to the extra message line, or "" when no screenshot */
+  if(!shotFile) return Promise.resolve("");
+  if(shotUrl) return Promise.resolve(T[cur].shotLine + shotUrl);
+  return downscale(shotFile).then(function(blob){
+    return fetch("https://sirdana-autoreply.e3tex5209.workers.dev/upload", {
+      method: "POST", headers: {"Content-Type": "image/jpeg"}, body: blob
+    });
+  }).then(function(r){
+    if(!r.ok) throw new Error("upload " + r.status);
+    return r.json();
+  }).then(function(d){
+    shotUrl = d.url;
+    return T[cur].shotLine + shotUrl;
+  }).catch(function(){
+    return T[cur].shotFail;
+  });
+}
+function withShot(btn, fn){
+  if(!shotFile){ fn(""); return; }
+  var label = btn.textContent;
+  btn.disabled = true; btn.textContent = T[cur].uploading;
+  shotLine().then(function(line){
+    btn.disabled = false; btn.textContent = label;
+    fn(line);
+  });
 }
 function formOk(){
   var f = el("caseForm");
@@ -870,15 +964,19 @@ function formOk(){
 }
 el("waBtn").onclick = function(){
   if(!formOk()) return;
-  window.open("https://wa.me/9647834377373?text="+encodeURIComponent(composeMsg()), "_blank");
+  withShot(el("waBtn"), function(line){
+    window.open("https://wa.me/9647834377373?text="+encodeURIComponent(composeMsg(line)), "_blank");
+  });
 };
 el("igBtn").onclick = function(){
   if(!formOk()) return;
-  copyMsg();
-  window.open("https://ig.me/m/sir.d4na", "_blank");
+  withShot(el("igBtn"), function(line){
+    copyMsg(line);
+    window.open("https://ig.me/m/sir.d4na", "_blank");
+  });
 };
-function copyMsg(){
-  var t = T[cur], msg = composeMsg();
+function copyMsg(extraLine){
+  var t = T[cur], msg = composeMsg(extraLine);
   function done(){ el("chanNote").textContent = t.copied; }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
@@ -891,7 +989,7 @@ function copyMsg(){
     document.body.removeChild(ta);
   }
 }
-el("copyBtn").onclick = function(){ if(formOk()) copyMsg(); };
+el("copyBtn").onclick = function(){ if(formOk()) withShot(el("copyBtn"), copyMsg); };
 el("caseForm").addEventListener("submit", function(e){ e.preventDefault(); });
 render();
 </script>
